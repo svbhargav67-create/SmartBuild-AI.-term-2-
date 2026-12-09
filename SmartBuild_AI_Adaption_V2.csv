@@ -1,0 +1,401 @@
+﻿prompt,completion
+"Language: English
+Building type: Apartment
+Resident complaint: Kitchen sink leaking under the cabinet
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Plumbing"", ""urgency"": ""Medium"", ""recommended_action"": ""Assign a plumber to inspect the pipe joint and repair the leak."", ""expected_resolution"": ""Assign a plumber to inspect the pipe joint and repair the leak."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN001""}"
+"Language: English
+Building type: Hostel
+Resident complaint: Bathroom tap pipe burst and water is spreading
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Plumbing"", ""urgency"": ""High"", ""recommended_action"": ""Send an on-call plumber immediately and isolate the water supply if safe."", ""expected_resolution"": ""Send an on-call plumber immediately and isolate the water supply if safe."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN002""}"
+"Language: English
+Building type: Apartment
+Resident complaint: No water coming from taps in several flats
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Water supply"", ""urgency"": ""High"", ""recommended_action"": ""Check the floor supply valve and overhead tank; update affected residents."", ""expected_resolution"": ""Check the floor supply valve and overhead tank; update affected residents."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN003""}"
+"Language: English
+Building type: Apartment
+Resident complaint: Burning smell and sparks from a switchboard
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Electrical"", ""urgency"": ""Critical"", ""recommended_action"": ""Keep people away; isolate the circuit only if safe and call a qualified electrician urgently."", ""expected_resolution"": ""Keep people away; isolate the circuit only if safe and call a qualified electrician urgently."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN004""}"
+"Language: English
+Building type: Hostel
+Resident complaint: One bedroom light is not working
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Electrical"", ""urgency"": ""Medium"", ""recommended_action"": ""Ask maintenance staff to check the bulb, holder and switch."", ""expected_resolution"": ""Ask maintenance staff to check the bulb, holder and switch."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN005""}"
+"Language: English
+Building type: Apartment
+Resident complaint: Dust and litter in the staircase
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Cleaning"", ""urgency"": ""Low"", ""recommended_action"": ""Add the staircase to the housekeeping team's next cleaning round."", ""expected_resolution"": ""Add the staircase to the housekeeping team's next cleaning round."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN006""}"
+"Language: English
+Building type: Hostel
+Resident complaint: Common washroom is dirty and has overflowing bin
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Cleaning"", ""urgency"": ""Medium"", ""recommended_action"": ""Request immediate housekeeping and waste-bin replacement."", ""expected_resolution"": ""Request immediate housekeeping and waste-bin replacement."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN007""}"
+"Language: English
+Building type: Apartment
+Resident complaint: Main entrance gate is not closing properly
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Security"", ""urgency"": ""High"", ""recommended_action"": ""Notify security and arrange an urgent gate-mechanism inspection."", ""expected_resolution"": ""Gate latch repaired and closing function tested."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN008""}"
+"Language: English
+Building type: Hostel
+Resident complaint: Visitor entry was not recorded
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Security"", ""urgency"": ""Medium"", ""recommended_action"": ""Ask the security supervisor to review the entry procedure and visitor log."", ""expected_resolution"": ""Visitor log updated where possible and staff reminded of the procedure."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN009""}"
+"Language: English
+Building type: Apartment
+Resident complaint: Elevator stopped between floors
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Elevator"", ""urgency"": ""High"", ""recommended_action"": ""Contact elevator emergency support and security; do not attempt manual rescue."", ""expected_resolution"": ""Passengers assisted by trained responders; elevator inspected before reopening."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN010""}"
+"Language: English
+Building type: Apartment
+Resident complaint: Elevator door makes a loud grinding noise
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Elevator"", ""urgency"": ""Medium"", ""recommended_action"": ""Arrange an elevator technician inspection and place a caution notice if needed."", ""expected_resolution"": ""Door mechanism serviced and noise checked."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN011""}"
+"Language: English
+Building type: Apartment
+Resident complaint: Loose handle on common-area door
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""General maintenance"", ""urgency"": ""Low"", ""recommended_action"": ""Add the handle to the routine maintenance list."", ""expected_resolution"": ""Handle tightened and door checked."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN012""}"
+"Language: English
+Building type: Hostel
+Resident complaint: Ceiling fan is wobbling
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""General maintenance"", ""urgency"": ""Medium"", ""recommended_action"": ""Switch off the fan and ask maintenance to inspect its mounting before reuse."", ""expected_resolution"": ""Fan mounting secured and balance checked."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN013""}"
+"Language: English
+Building type: Apartment
+Resident complaint: Smoke noticed in electrical utility room
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Fire and safety"", ""urgency"": ""Critical"", ""recommended_action"": ""Raise the building emergency alarm, keep people away and contact emergency services; do not investigate alone."", ""expected_resolution"": ""Area cleared and checked by qualified emergency personnel before access resumes."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN014""}"
+"Language: English
+Building type: Hostel
+Resident complaint: Emergency exit corridor is blocked by stored boxes
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Fire and safety"", ""urgency"": ""High"", ""recommended_action"": ""Ask staff to clear the exit route immediately and verify it remains unobstructed."", ""expected_resolution"": ""Boxes removed; exit route inspected and marked clear."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN015""}"
+"Language: English
+Building type: Apartment
+Resident complaint: Slow drip from balcony tap
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Plumbing"", ""urgency"": ""Low"", ""recommended_action"": ""Schedule a plumber to replace or repair the tap washer."", ""expected_resolution"": ""Washer replaced and dripping stopped."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN016""}"
+"Language: English
+Building type: Hostel
+Resident complaint: Water pressure is very low on upper floor
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Water supply"", ""urgency"": ""Medium"", ""recommended_action"": ""Check pump operation, tank level and supply valves."", ""expected_resolution"": ""Pump and valves checked; normal pressure restored or issue escalated."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN017""}"
+"Language: English
+Building type: Apartment
+Resident complaint: Power socket is hot to touch
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Electrical"", ""urgency"": ""High"", ""recommended_action"": ""Stop using the socket and request an urgent electrician inspection."", ""expected_resolution"": ""Socket and wiring inspected; unsafe component replaced."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN018""}"
+"Language: English
+Building type: Hostel
+Resident complaint: Spill on dining-hall floor
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Cleaning"", ""urgency"": ""Low"", ""recommended_action"": ""Place a caution sign and ask housekeeping to clean the spill promptly."", ""expected_resolution"": ""Spill cleaned and floor dried; caution sign removed."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN019""}"
+"Language: English
+Building type: Apartment
+Resident complaint: Water seepage mark appearing on bedroom wall
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""General maintenance"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the wall and nearby plumbing or external waterproofing; document the source."", ""expected_resolution"": ""Source identified and repair completed or specialist follow-up scheduled."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN020""}"
+"Language: English
+Building type: Apartment
+Resident complaint: Kitchen sink leaking under the cabinet The issue is in the west wing.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Plumbing"", ""urgency"": ""Medium"", ""recommended_action"": ""Assign a plumber to inspect the pipe joint and repair the leak."", ""expected_resolution"": ""Assign a plumber to inspect the pipe joint and repair the leak."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN021""}"
+"Language: English
+Building type: Hostel
+Resident complaint: Bathroom tap pipe burst and water is spreading The issue is near the main entrance.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Plumbing"", ""urgency"": ""High"", ""recommended_action"": ""Send an on-call plumber immediately and isolate the water supply if safe."", ""expected_resolution"": ""Send an on-call plumber immediately and isolate the water supply if safe."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN022""}"
+"Language: English
+Building type: Apartment
+Resident complaint: No water coming from taps in several flats This was noticed during the evening inspection.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Water supply"", ""urgency"": ""High"", ""recommended_action"": ""Check the floor supply valve and overhead tank; update affected residents."", ""expected_resolution"": ""Check the floor supply valve and overhead tank; update affected residents."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN023""}"
+"Language: English
+Building type: Apartment
+Resident complaint: Burning smell and sparks from a switchboard The problem is affecting the shared area.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Electrical"", ""urgency"": ""Critical"", ""recommended_action"": ""Keep people away; isolate the circuit only if safe and call a qualified electrician urgently."", ""expected_resolution"": ""Keep people away; isolate the circuit only if safe and call a qualified electrician urgently."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN024""}"
+"Language: English
+Building type: Hostel
+Resident complaint: One bedroom light is not working The issue was reported by a resident this morning.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Electrical"", ""urgency"": ""Medium"", ""recommended_action"": ""Ask maintenance staff to check the bulb, holder and switch."", ""expected_resolution"": ""Ask maintenance staff to check the bulb, holder and switch."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN025""}"
+"Language: English
+Building type: Apartment
+Resident complaint: Dust and litter in the staircase The maintenance team has not inspected it yet.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Cleaning"", ""urgency"": ""Low"", ""recommended_action"": ""Add the staircase to the housekeeping team's next cleaning round."", ""expected_resolution"": ""Add the staircase to the housekeeping team's next cleaning round."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN026""}"
+"Language: English
+Building type: Hostel
+Resident complaint: Common washroom is dirty and has overflowing bin Please check this during the next site visit.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Cleaning"", ""urgency"": ""Medium"", ""recommended_action"": ""Request immediate housekeeping and waste-bin replacement."", ""expected_resolution"": ""Request immediate housekeeping and waste-bin replacement."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN027""}"
+"Language: English
+Building type: Apartment
+Resident complaint: Main entrance gate is not closing properly The issue is close to the ground-floor lobby.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Security"", ""urgency"": ""High"", ""recommended_action"": ""Notify security and arrange an urgent gate-mechanism inspection."", ""expected_resolution"": ""Gate latch repaired and closing function tested."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN028""}"
+"Language: English
+Building type: Hostel
+Resident complaint: Visitor entry was not recorded The problem has continued since yesterday.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Security"", ""urgency"": ""Medium"", ""recommended_action"": ""Ask the security supervisor to review the entry procedure and visitor log."", ""expected_resolution"": ""Visitor log updated where possible and staff reminded of the procedure."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN029""}"
+"Language: English
+Building type: Apartment
+Resident complaint: Elevator stopped between floors The affected area should be checked before peak hours.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Elevator"", ""urgency"": ""High"", ""recommended_action"": ""Contact elevator emergency support and security; do not attempt manual rescue."", ""expected_resolution"": ""Passengers assisted by trained responders; elevator inspected before reopening."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN030""}"
+"Language: English
+Building type: Apartment
+Resident complaint: Elevator door makes a loud grinding noise This is near the common-use facilities.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Elevator"", ""urgency"": ""Medium"", ""recommended_action"": ""Arrange an elevator technician inspection and place a caution notice if needed."", ""expected_resolution"": ""Door mechanism serviced and noise checked."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN031""}"
+"Language: English
+Building type: Apartment
+Resident complaint: Loose handle on common-area door The issue was noticed by the housekeeping team.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""General maintenance"", ""urgency"": ""Low"", ""recommended_action"": ""Add the handle to the routine maintenance list."", ""expected_resolution"": ""Handle tightened and door checked."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN032""}"
+"Language: English
+Building type: Hostel
+Resident complaint: Ceiling fan is wobbling Please verify the condition before closing the complaint.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""General maintenance"", ""urgency"": ""Medium"", ""recommended_action"": ""Switch off the fan and ask maintenance to inspect its mounting before reuse."", ""expected_resolution"": ""Fan mounting secured and balance checked."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN033""}"
+"Language: English
+Building type: Apartment
+Resident complaint: Smoke noticed in electrical utility room The affected room is currently occupied.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Fire and safety"", ""urgency"": ""Critical"", ""recommended_action"": ""Raise the building emergency alarm, keep people away and contact emergency services; do not investigate alone."", ""expected_resolution"": ""Area cleared and checked by qualified emergency personnel before access resumes."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN034""}"
+"Language: English
+Building type: Hostel
+Resident complaint: Emergency exit corridor is blocked by stored boxes The issue is in a frequently used area.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Fire and safety"", ""urgency"": ""High"", ""recommended_action"": ""Ask staff to clear the exit route immediately and verify it remains unobstructed."", ""expected_resolution"": ""Boxes removed; exit route inspected and marked clear."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN035""}"
+"Language: English
+Building type: Apartment
+Resident complaint: Slow drip from balcony tap Residents have requested an inspection.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Plumbing"", ""urgency"": ""Low"", ""recommended_action"": ""Schedule a plumber to replace or repair the tap washer."", ""expected_resolution"": ""Washer replaced and dripping stopped."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN036""}"
+"Language: English
+Building type: Hostel
+Resident complaint: Water pressure is very low on upper floor The problem was noticed during routine use.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Water supply"", ""urgency"": ""Medium"", ""recommended_action"": ""Check pump operation, tank level and supply valves."", ""expected_resolution"": ""Pump and valves checked; normal pressure restored or issue escalated."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN037""}"
+"Language: English
+Building type: Apartment
+Resident complaint: Power socket is hot to touch Please confirm the repair after inspection.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Electrical"", ""urgency"": ""High"", ""recommended_action"": ""Stop using the socket and request an urgent electrician inspection."", ""expected_resolution"": ""Socket and wiring inspected; unsafe component replaced."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN038""}"
+"Language: English
+Building type: Hostel
+Resident complaint: Spill on dining-hall floor The issue may affect nearby rooms too.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Cleaning"", ""urgency"": ""Low"", ""recommended_action"": ""Place a caution sign and ask housekeeping to clean the spill promptly."", ""expected_resolution"": ""Spill cleaned and floor dried; caution sign removed."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN039""}"
+"Language: English
+Building type: Apartment
+Resident complaint: Water seepage mark appearing on bedroom wall Kindly check and update the building manager.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""General maintenance"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the wall and nearby plumbing or external waterproofing; document the source."", ""expected_resolution"": ""Source identified and repair completed or specialist follow-up scheduled."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN040""}"
+"Language: English
+Building type: Apartment
+Resident complaint: The kitchen sink is leaking underneath the cabinet. Water is collecting on the floor.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Plumbing"", ""urgency"": ""Medium"", ""recommended_action"": ""Assign a plumber to inspect the pipe joint and repair the leak."", ""expected_resolution"": ""Assign a plumber to inspect the pipe joint and repair the leak."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN041""}"
+"Language: English
+Building type: Hostel
+Resident complaint: The bathroom tap pipe has burst and water is spreading across the floor.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Plumbing"", ""urgency"": ""High"", ""recommended_action"": ""Send an on-call plumber immediately and isolate the water supply if safe."", ""expected_resolution"": ""Send an on-call plumber immediately and isolate the water supply if safe."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN042""}"
+"Language: English
+Building type: Apartment
+Resident complaint: There is no water from the taps in several flats on this floor.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Water supply"", ""urgency"": ""High"", ""recommended_action"": ""Check the floor supply valve and overhead tank; update affected residents."", ""expected_resolution"": ""Check the floor supply valve and overhead tank; update affected residents."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN043""}"
+"Language: English
+Building type: Apartment
+Resident complaint: There is a burning smell and sparks coming from the living-room switchboard.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Electrical"", ""urgency"": ""Critical"", ""recommended_action"": ""Keep people away; isolate the circuit only if safe and call a qualified electrician urgently."", ""expected_resolution"": ""Keep people away; isolate the circuit only if safe and call a qualified electrician urgently."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN044""}"
+"Language: English
+Building type: Hostel
+Resident complaint: The light in my hostel bedroom is not turning on, but other lights work.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Electrical"", ""urgency"": ""Medium"", ""recommended_action"": ""Ask maintenance staff to check the bulb, holder and switch."", ""expected_resolution"": ""Ask maintenance staff to check the bulb, holder and switch."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN045""}"
+"Language: English
+Building type: Apartment
+Resident complaint: The staircase on the second floor has dust and litter that need cleaning.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Cleaning"", ""urgency"": ""Low"", ""recommended_action"": ""Add the staircase to the housekeeping team's next cleaning round."", ""expected_resolution"": ""Add the staircase to the housekeeping team's next cleaning round."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN046""}"
+"Language: English
+Building type: Hostel
+Resident complaint: The common washroom is dirty and its waste bin is overflowing.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Cleaning"", ""urgency"": ""Medium"", ""recommended_action"": ""Request immediate housekeeping and waste-bin replacement."", ""expected_resolution"": ""Request immediate housekeeping and waste-bin replacement."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN047""}"
+"Language: English
+Building type: Apartment
+Resident complaint: The main entrance gate is not closing properly and remains partly open.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Security"", ""urgency"": ""High"", ""recommended_action"": ""Notify security and arrange an urgent gate-mechanism inspection."", ""expected_resolution"": ""Gate latch repaired and closing function tested."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN048""}"
+"Language: English
+Building type: Hostel
+Resident complaint: A visitor entered the hostel, but their details were not recorded at the desk.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Security"", ""urgency"": ""Medium"", ""recommended_action"": ""Ask the security supervisor to review the entry procedure and visitor log."", ""expected_resolution"": ""Visitor log updated where possible and staff reminded of the procedure."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN049""}"
+"Language: English
+Building type: Apartment
+Resident complaint: The elevator has stopped between floors and passengers may be inside.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Elevator"", ""urgency"": ""High"", ""recommended_action"": ""Contact elevator emergency support and security; do not attempt manual rescue."", ""expected_resolution"": ""Passengers assisted by trained responders; elevator inspected before reopening."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN050""}"
+"Language: English
+Building type: Apartment
+Resident complaint: The elevator door makes a loud grinding noise when opening and closing.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Elevator"", ""urgency"": ""Medium"", ""recommended_action"": ""Arrange an elevator technician inspection and place a caution notice if needed."", ""expected_resolution"": ""Door mechanism serviced and noise checked."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN051""}"
+"Language: English
+Building type: Apartment
+Resident complaint: The handle on the common-area door is loose and needs tightening.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""General maintenance"", ""urgency"": ""Low"", ""recommended_action"": ""Add the handle to the routine maintenance list."", ""expected_resolution"": ""Handle tightened and door checked."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN052""}"
+"Language: English
+Building type: Hostel
+Resident complaint: The ceiling fan in the study room is wobbling while running.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""General maintenance"", ""urgency"": ""Medium"", ""recommended_action"": ""Switch off the fan and ask maintenance to inspect its mounting before reuse."", ""expected_resolution"": ""Fan mounting secured and balance checked."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN053""}"
+"Language: English
+Building type: Apartment
+Resident complaint: Smoke is visible in the electrical utility room. The source is not known.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Fire and safety"", ""urgency"": ""Critical"", ""recommended_action"": ""Raise the building emergency alarm, keep people away and contact emergency services; do not investigate alone."", ""expected_resolution"": ""Area cleared and checked by qualified emergency personnel before access resumes."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN054""}"
+"Language: English
+Building type: Hostel
+Resident complaint: Boxes are blocking the emergency exit corridor on the ground floor.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Fire and safety"", ""urgency"": ""High"", ""recommended_action"": ""Ask staff to clear the exit route immediately and verify it remains unobstructed."", ""expected_resolution"": ""Boxes removed; exit route inspected and marked clear."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN055""}"
+"Language: English
+Building type: Apartment
+Resident complaint: The balcony tap drips slowly even when fully closed.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Plumbing"", ""urgency"": ""Low"", ""recommended_action"": ""Schedule a plumber to replace or repair the tap washer."", ""expected_resolution"": ""Washer replaced and dripping stopped."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN056""}"
+"Language: English
+Building type: Hostel
+Resident complaint: Water pressure is very low in the taps on the top floor.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Water supply"", ""urgency"": ""Medium"", ""recommended_action"": ""Check pump operation, tank level and supply valves."", ""expected_resolution"": ""Pump and valves checked; normal pressure restored or issue escalated."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN057""}"
+"Language: English
+Building type: Apartment
+Resident complaint: The wall socket near the refrigerator feels unusually hot.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Electrical"", ""urgency"": ""High"", ""recommended_action"": ""Stop using the socket and request an urgent electrician inspection."", ""expected_resolution"": ""Socket and wiring inspected; unsafe component replaced."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN058""}"
+"Language: English
+Building type: Hostel
+Resident complaint: There is a food spill on the dining-hall floor that could make it slippery.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Cleaning"", ""urgency"": ""Low"", ""recommended_action"": ""Place a caution sign and ask housekeeping to clean the spill promptly."", ""expected_resolution"": ""Spill cleaned and floor dried; caution sign removed."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN059""}"
+"Language: English
+Building type: Apartment
+Resident complaint: A damp patch is appearing on the bedroom wall after rain.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""General maintenance"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the wall and nearby plumbing or external waterproofing; document the source."", ""expected_resolution"": ""Source identified and repair completed or specialist follow-up scheduled."", ""language_detected"": ""English"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN060""}"
+"Language: Kannada
+Building type: Apartment
+Resident complaint: ಅಡುಗೆಮನೆಯ ಸಿಂಕ್ ಕೆಳಗಿನಿಂದ ನೀರು ಸೋರಿಕೆಯಾಗುತ್ತಿದೆ. ಕ್ಯಾಬಿನೆಟ್ ಕೆಳಗೆ ನೀರು ನಿಂತಿದೆ.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Plumbing"", ""urgency"": ""Medium"", ""recommended_action"": ""Assign a plumber to inspect the pipe joint and repair the leak."", ""expected_resolution"": ""Assign a plumber to inspect the pipe joint and repair the leak."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN061""}"
+"Language: Kannada
+Building type: Hostel
+Resident complaint: ಬಾತ್‌ರೂಮ್ ಟ್ಯಾಪ್‌ನ ಪೈಪ್ ಒಡೆದು ನೀರು ನೆಲದ ಮೇಲೆ ಹರಡುತ್ತಿದೆ.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Plumbing"", ""urgency"": ""High"", ""recommended_action"": ""Send an on-call plumber immediately and isolate the water supply if safe."", ""expected_resolution"": ""Send an on-call plumber immediately and isolate the water supply if safe."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN062""}"
+"Language: Kannada
+Building type: Apartment
+Resident complaint: ಈ ಮಹಡಿಯ ಹಲವು ಮನೆಗಳ ಟ್ಯಾಪ್‌ಗಳಲ್ಲಿ ನೀರು ಬರುತ್ತಿಲ್ಲ.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Water supply"", ""urgency"": ""High"", ""recommended_action"": ""Check the floor supply valve and overhead tank; update affected residents."", ""expected_resolution"": ""Check the floor supply valve and overhead tank; update affected residents."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN063""}"
+"Language: Kannada
+Building type: Apartment
+Resident complaint: ಹಾಲ್‌ನ ಸ್ವಿಚ್‌ಬೋರ್ಡ್‌ನಿಂದ ಸುಟ್ಟ ವಾಸನೆ ಬರುತ್ತಿದೆ ಮತ್ತು ಕಿಡಿಗಳು ಕಾಣಿಸುತ್ತಿವೆ.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Electrical"", ""urgency"": ""Critical"", ""recommended_action"": ""Keep people away; isolate the circuit only if safe and call a qualified electrician urgently."", ""expected_resolution"": ""Keep people away; isolate the circuit only if safe and call a qualified electrician urgently."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN064""}"
+"Language: Kannada
+Building type: Hostel
+Resident complaint: ನನ್ನ ಹಾಸ್ಟೆಲ್ ಕೊಠಡಿಯ ಒಂದು ಲೈಟ್ ಆನ್ ಆಗುತ್ತಿಲ್ಲ, ಉಳಿದ ಲೈಟ್‌ಗಳು ಕೆಲಸ ಮಾಡುತ್ತಿವೆ.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Electrical"", ""urgency"": ""Medium"", ""recommended_action"": ""Ask maintenance staff to check the bulb, holder and switch."", ""expected_resolution"": ""Ask maintenance staff to check the bulb, holder and switch."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN065""}"
+"Language: Kannada
+Building type: Apartment
+Resident complaint: ಎರಡನೇ ಮಹಡಿಯ ಮೆಟ್ಟಿಲುಗಳಲ್ಲಿ ಧೂಳು ಮತ್ತು ಕಸ ಇದೆ. ಸ್ವಚ್ಛಗೊಳಿಸಬೇಕು.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Cleaning"", ""urgency"": ""Low"", ""recommended_action"": ""Add the staircase to the housekeeping team's next cleaning round."", ""expected_resolution"": ""Add the staircase to the housekeeping team's next cleaning round."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN066""}"
+"Language: Kannada
+Building type: Hostel
+Resident complaint: ಸಾಮಾನ್ಯ ಶೌಚಾಲಯ ಕೊಳಕಾಗಿದೆ ಮತ್ತು ಕಸದ ಬುಟ್ಟಿ ತುಂಬಿ ತುಳುಕುತ್ತಿದೆ.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Cleaning"", ""urgency"": ""Medium"", ""recommended_action"": ""Request immediate housekeeping and waste-bin replacement."", ""expected_resolution"": ""Request immediate housekeeping and waste-bin replacement."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN067""}"
+"Language: Kannada
+Building type: Apartment
+Resident complaint: ಮುಖ್ಯ ಪ್ರವೇಶದ ಗೇಟ್ ಸರಿಯಾಗಿ ಮುಚ್ಚುತ್ತಿಲ್ಲ; ಸ್ವಲ್ಪ ತೆರೆದೆಯೇ ಉಳಿಯುತ್ತಿದೆ.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Security"", ""urgency"": ""High"", ""recommended_action"": ""Notify security and arrange an urgent gate-mechanism inspection."", ""expected_resolution"": ""Gate latch repaired and closing function tested."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN068""}"
+"Language: Kannada
+Building type: Hostel
+Resident complaint: ಒಬ್ಬ ಭೇಟಿ ನೀಡಿದವರ ವಿವರಗಳನ್ನು ಹಾಸ್ಟೆಲ್ ಪ್ರವೇಶ ಮೇಜಿನಲ್ಲಿ ದಾಖಲಿಸಿಲ್ಲ.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Security"", ""urgency"": ""Medium"", ""recommended_action"": ""Ask the security supervisor to review the entry procedure and visitor log."", ""expected_resolution"": ""Visitor log updated where possible and staff reminded of the procedure."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN069""}"
+"Language: Kannada
+Building type: Apartment
+Resident complaint: ಲಿಫ್ಟ್ ಎರಡು ಮಹಡಿಗಳ ನಡುವೆ ನಿಂತಿದೆ; ಒಳಗೆ ಪ್ರಯಾಣಿಕರು ಇರಬಹುದು.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Elevator"", ""urgency"": ""High"", ""recommended_action"": ""Contact elevator emergency support and security; do not attempt manual rescue."", ""expected_resolution"": ""Passengers assisted by trained responders; elevator inspected before reopening."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN070""}"
+"Language: Kannada
+Building type: Apartment
+Resident complaint: ಲಿಫ್ಟ್ ಬಾಗಿಲು ತೆರೆಯುವಾಗ ಮತ್ತು ಮುಚ್ಚುವಾಗ ಜೋರಾದ ಘರ್ಷಣೆಯ ಶಬ್ದ ಮಾಡುತ್ತದೆ.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Elevator"", ""urgency"": ""Medium"", ""recommended_action"": ""Arrange an elevator technician inspection and place a caution notice if needed."", ""expected_resolution"": ""Door mechanism serviced and noise checked."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN071""}"
+"Language: Kannada
+Building type: Apartment
+Resident complaint: ಸಾಮಾನ್ಯ ಪ್ರದೇಶದ ಬಾಗಿಲಿನ ಹಿಡಿ ಸಡಿಲವಾಗಿದೆ; ಬಿಗಿಗೊಳಿಸಬೇಕು.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""General maintenance"", ""urgency"": ""Low"", ""recommended_action"": ""Add the handle to the routine maintenance list."", ""expected_resolution"": ""Handle tightened and door checked."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN072""}"
+"Language: Kannada
+Building type: Hostel
+Resident complaint: ಅಧ್ಯಯನ ಕೊಠಡಿಯ ಸೀಲಿಂಗ್ ಫ್ಯಾನ್ ಓಡುತ್ತಿರುವಾಗ ಅಲುಗಾಡುತ್ತಿದೆ.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""General maintenance"", ""urgency"": ""Medium"", ""recommended_action"": ""Switch off the fan and ask maintenance to inspect its mounting before reuse."", ""expected_resolution"": ""Fan mounting secured and balance checked."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN073""}"
+"Language: Kannada
+Building type: Apartment
+Resident complaint: ವಿದ್ಯುತ್ ಉಪಕರಣಗಳ ಕೊಠಡಿಯಲ್ಲಿ ಹೊಗೆ ಕಾಣುತ್ತಿದೆ. ಅದರ ಮೂಲ ತಿಳಿದಿಲ್ಲ.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Fire and safety"", ""urgency"": ""Critical"", ""recommended_action"": ""Raise the building emergency alarm, keep people away and contact emergency services; do not investigate alone."", ""expected_resolution"": ""Area cleared and checked by qualified emergency personnel before access resumes."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN074""}"
+"Language: Kannada
+Building type: Hostel
+Resident complaint: ನೆಲಮಹಡಿಯ ತುರ್ತು ನಿರ್ಗಮನ ದಾರಿಯಲ್ಲಿ ಪೆಟ್ಟಿಗೆಗಳನ್ನು ಇಡಲಾಗಿದೆ.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Fire and safety"", ""urgency"": ""High"", ""recommended_action"": ""Ask staff to clear the exit route immediately and verify it remains unobstructed."", ""expected_resolution"": ""Boxes removed; exit route inspected and marked clear."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN075""}"
+"Language: Kannada
+Building type: Apartment
+Resident complaint: ಬಾಲ್ಕನಿಯ ಟ್ಯಾಪ್ ಸಂಪೂರ್ಣ ಮುಚ್ಚಿದರೂ ನಿಧಾನವಾಗಿ ನೀರು ಹನಿಯುತ್ತಿದೆ.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Plumbing"", ""urgency"": ""Low"", ""recommended_action"": ""Schedule a plumber to replace or repair the tap washer."", ""expected_resolution"": ""Washer replaced and dripping stopped."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN076""}"
+"Language: Kannada
+Building type: Hostel
+Resident complaint: ಮೇಲಿನ ಮಹಡಿಯ ಟ್ಯಾಪ್‌ಗಳಲ್ಲಿ ನೀರಿನ ಒತ್ತಡ ತುಂಬಾ ಕಡಿಮೆಯಾಗಿದೆ.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Water supply"", ""urgency"": ""Medium"", ""recommended_action"": ""Check pump operation, tank level and supply valves."", ""expected_resolution"": ""Pump and valves checked; normal pressure restored or issue escalated."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN077""}"
+"Language: Kannada
+Building type: Apartment
+Resident complaint: ಫ್ರಿಜ್ ಹತ್ತಿರದ ಗೋಡೆಯ ಸಾಕೆಟ್ ಅಸಾಮಾನ್ಯವಾಗಿ ಬಿಸಿಯಾಗಿದೆ.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Electrical"", ""urgency"": ""High"", ""recommended_action"": ""Stop using the socket and request an urgent electrician inspection."", ""expected_resolution"": ""Socket and wiring inspected; unsafe component replaced."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN078""}"
+"Language: Kannada
+Building type: Hostel
+Resident complaint: ಊಟದ ಹಾಲ್ ನೆಲದಲ್ಲಿ ಆಹಾರ ಚೆಲ್ಲಿದೆ; ಇದರಿಂದ ಜಾರುವ ಅಪಾಯವಿದೆ.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Cleaning"", ""urgency"": ""Low"", ""recommended_action"": ""Place a caution sign and ask housekeeping to clean the spill promptly."", ""expected_resolution"": ""Spill cleaned and floor dried; caution sign removed."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN079""}"
+"Language: Kannada
+Building type: Apartment
+Resident complaint: ಮಳೆಯ ನಂತರ ಮಲಗುವ ಕೋಣೆಯ ಗೋಡೆಯ ಮೇಲೆ ತೇವದ ಕಲೆ ಕಾಣುತ್ತಿದೆ.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""General maintenance"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the wall and nearby plumbing or external waterproofing; document the source."", ""expected_resolution"": ""Source identified and repair completed or specialist follow-up scheduled."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN080""}"
+"Language: Hindi
+Building type: Apartment
+Resident complaint: रसोई के सिंक के नीचे से पानी रिस रहा है। कैबिनेट के नीचे पानी जमा हो रहा है।
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Plumbing"", ""urgency"": ""Medium"", ""recommended_action"": ""Assign a plumber to inspect the pipe joint and repair the leak."", ""expected_resolution"": ""Assign a plumber to inspect the pipe joint and repair the leak."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN081""}"
+"Language: Hindi
+Building type: Hostel
+Resident complaint: बाथरूम के नल की पाइप फट गई है और पानी फर्श पर फैल रहा है।
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Plumbing"", ""urgency"": ""High"", ""recommended_action"": ""Send an on-call plumber immediately and isolate the water supply if safe."", ""expected_resolution"": ""Send an on-call plumber immediately and isolate the water supply if safe."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN082""}"
+"Language: Hindi
+Building type: Apartment
+Resident complaint: इस मंज़िल के कई फ्लैटों के नलों में पानी नहीं आ रहा है।
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Water supply"", ""urgency"": ""High"", ""recommended_action"": ""Check the floor supply valve and overhead tank; update affected residents."", ""expected_resolution"": ""Check the floor supply valve and overhead tank; update affected residents."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN083""}"
+"Language: Hindi
+Building type: Apartment
+Resident complaint: बैठक के स्विचबोर्ड से जलने की गंध आ रही है और चिंगारियाँ निकल रही हैं।
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Electrical"", ""urgency"": ""Critical"", ""recommended_action"": ""Keep people away; isolate the circuit only if safe and call a qualified electrician urgently."", ""expected_resolution"": ""Keep people away; isolate the circuit only if safe and call a qualified electrician urgently."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN084""}"
+"Language: Hindi
+Building type: Hostel
+Resident complaint: मेरे हॉस्टल के कमरे की एक लाइट नहीं जल रही है, बाकी लाइटें काम कर रही हैं।
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Electrical"", ""urgency"": ""Medium"", ""recommended_action"": ""Ask maintenance staff to check the bulb, holder and switch."", ""expected_resolution"": ""Ask maintenance staff to check the bulb, holder and switch."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN085""}"
+"Language: Hindi
+Building type: Apartment
+Resident complaint: दूसरी मंज़िल की सीढ़ियों पर धूल और कचरा जमा है। सफाई की ज़रूरत है।
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Cleaning"", ""urgency"": ""Low"", ""recommended_action"": ""Add the staircase to the housekeeping team's next cleaning round."", ""expected_resolution"": ""Add the staircase to the housekeeping team's next cleaning round."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN086""}"
+"Language: Hindi
+Building type: Hostel
+Resident complaint: सामान्य शौचालय गंदा है और कूड़ेदान भरकर बाहर आ रहा है।
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Cleaning"", ""urgency"": ""Medium"", ""recommended_action"": ""Request immediate housekeeping and waste-bin replacement."", ""expected_resolution"": ""Request immediate housekeeping and waste-bin replacement."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN087""}"
+"Language: Hindi
+Building type: Apartment
+Resident complaint: मुख्य प्रवेश द्वार ठीक से बंद नहीं हो रहा है और थोड़ा खुला रह जाता है।
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Security"", ""urgency"": ""High"", ""recommended_action"": ""Notify security and arrange an urgent gate-mechanism inspection."", ""expected_resolution"": ""Gate latch repaired and closing function tested."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN088""}"
+"Language: Hindi
+Building type: Hostel
+Resident complaint: एक आगंतुक हॉस्टल में आया, लेकिन डेस्क पर उसका विवरण दर्ज नहीं किया गया।
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Security"", ""urgency"": ""Medium"", ""recommended_action"": ""Ask the security supervisor to review the entry procedure and visitor log."", ""expected_resolution"": ""Visitor log updated where possible and staff reminded of the procedure."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN089""}"
+"Language: Hindi
+Building type: Apartment
+Resident complaint: लिफ्ट दो मंज़िलों के बीच रुक गई है और अंदर लोग हो सकते हैं।
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Elevator"", ""urgency"": ""High"", ""recommended_action"": ""Contact elevator emergency support and security; do not attempt manual rescue."", ""expected_resolution"": ""Passengers assisted by trained responders; elevator inspected before reopening."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN090""}"
+"Language: Tamil
+Building type: Apartment
+Resident complaint: மின்தூக்கி கதவு திறக்கும் போதும் மூடும் போதும் உராயும் சத்தம் செய்கிறது.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Elevator"", ""urgency"": ""Medium"", ""recommended_action"": ""Arrange an elevator technician inspection and place a caution notice if needed."", ""expected_resolution"": ""Door mechanism serviced and noise checked."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN091""}"
+"Language: Tamil
+Building type: Apartment
+Resident complaint: பொது இடக் கதவின் கைப்பிடி தளர்ந்துள்ளது; இறுக்க வேண்டும்.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""General maintenance"", ""urgency"": ""Low"", ""recommended_action"": ""Add the handle to the routine maintenance list."", ""expected_resolution"": ""Handle tightened and door checked."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN092""}"
+"Language: Tamil
+Building type: Hostel
+Resident complaint: படிப்பு அறையின் மின்விசிறி இயங்கும்போது ஆடுகிறது.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""General maintenance"", ""urgency"": ""Medium"", ""recommended_action"": ""Switch off the fan and ask maintenance to inspect its mounting before reuse."", ""expected_resolution"": ""Fan mounting secured and balance checked."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN093""}"
+"Language: Tamil
+Building type: Apartment
+Resident complaint: மின்சார பயன்பாட்டு அறையில் புகை தெரிகிறது. காரணம் தெரியவில்லை.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Fire and safety"", ""urgency"": ""Critical"", ""recommended_action"": ""Raise the building emergency alarm, keep people away and contact emergency services; do not investigate alone."", ""expected_resolution"": ""Area cleared and checked by qualified emergency personnel before access resumes."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN094""}"
+"Language: Tamil
+Building type: Hostel
+Resident complaint: தரைத் தள அவசர வெளியேறும் பாதையில் பெட்டிகள் வைக்கப்பட்டுள்ளன.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Fire and safety"", ""urgency"": ""High"", ""recommended_action"": ""Ask staff to clear the exit route immediately and verify it remains unobstructed."", ""expected_resolution"": ""Boxes removed; exit route inspected and marked clear."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN095""}"
+"Language: Tamil
+Building type: Apartment
+Resident complaint: பால்கனி குழாய் முழுவதும் மூடியிருந்தாலும் மெதுவாக சொட்டுகிறது.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Plumbing"", ""urgency"": ""Low"", ""recommended_action"": ""Schedule a plumber to replace or repair the tap washer."", ""expected_resolution"": ""Washer replaced and dripping stopped."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN096""}"
+"Language: Tamil
+Building type: Hostel
+Resident complaint: மேல் மாடி குழாய்களில் நீரழுத்தம் மிகவும் குறைவாக உள்ளது.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Water supply"", ""urgency"": ""Medium"", ""recommended_action"": ""Check pump operation, tank level and supply valves."", ""expected_resolution"": ""Pump and valves checked; normal pressure restored or issue escalated."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN097""}"
+"Language: Tamil
+Building type: Apartment
+Resident complaint: குளிர்சாதனப் பெட்டிக்கு அருகிலுள்ள சுவர் மின்சார சாக்கெட் வழக்கத்திற்கு மாறாக சூடாக உள்ளது.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Electrical"", ""urgency"": ""High"", ""recommended_action"": ""Stop using the socket and request an urgent electrician inspection."", ""expected_resolution"": ""Socket and wiring inspected; unsafe component replaced."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN098""}"
+"Language: Tamil
+Building type: Hostel
+Resident complaint: சாப்பாட்டு அறை தரையில் உணவு சிந்தியுள்ளது; வழுக்கி விழும் அபாயம் உள்ளது.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""Cleaning"", ""urgency"": ""Low"", ""recommended_action"": ""Place a caution sign and ask housekeeping to clean the spill promptly."", ""expected_resolution"": ""Spill cleaned and floor dried; caution sign removed."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN099""}"
+"Language: Tamil
+Building type: Apartment
+Resident complaint: மழைக்குப் பிறகு படுக்கையறைச் சுவரில் ஈரப்பதக் கறை தெரிகிறது.
+Identify the complaint category and urgency, then provide a practical recommended maintenance response.","{""category"": ""General maintenance"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the wall and nearby plumbing or external waterproofing; document the source."", ""expected_resolution"": ""Source identified and repair completed or specialist follow-up scheduled."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic"", ""original_complaint_id"": ""SYN100""}"

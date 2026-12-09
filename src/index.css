@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #06080d;
+    color: #f1f5f9;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+}
+
+@layer components {
+  .surface-glass {
+    @apply bg-obsidian-900/75 backdrop-blur-xl border border-slate-800/80 shadow-glass-sm;
+  }
+
+  .surface-panel {
+    @apply bg-obsidian-900/90 border border-slate-800/80 rounded-2xl;
+  }
+
+  .architectural-grid {
+    background-size: 48px 48px;
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  }
+
+  .text-gradient-brand {
+    @apply bg-gradient-to-r from-white via-sky-100 to-sky-400 bg-clip-text text-transparent;
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,1001 @@
+﻿prompt,completion
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S001
+Resident complaint: Water is leaking from the bathroom ceiling.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S001"", ""category"": ""plumbing"", ""urgency"": ""High"", ""recommended_action"": ""Inspect the ceiling and the water line above it."", ""expected_resolution"": ""Repair the leak and check for water damage."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S002
+Resident complaint: The kitchen tap has stopped working.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S002"", ""category"": ""plumbing"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the tap, valve and water connection."", ""expected_resolution"": ""Repair or replace the faulty tap component."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S003
+Resident complaint: The toilet flush is continuously running.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S003"", ""category"": ""plumbing"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the flush tank and inlet valve."", ""expected_resolution"": ""Repair the flush mechanism and test it."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S004
+Resident complaint: Water is overflowing from the rooftop tank.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S004"", ""category"": ""water supply"", ""urgency"": ""High"", ""recommended_action"": ""Inspect the tank level sensor and inlet control."", ""expected_resolution"": ""Repair the control mechanism and prevent further overflow."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S005
+Resident complaint: There is no water supply in my apartment.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S005"", ""category"": ""water supply"", ""urgency"": ""High"", ""recommended_action"": ""Check the building supply, pump and apartment connection."", ""expected_resolution"": ""Restore the supply and confirm water reaches the apartment."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S006
+Resident complaint: The bathroom drain is blocked.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S006"", ""category"": ""plumbing"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect and clear the bathroom drain."", ""expected_resolution"": ""Remove the blockage and test drainage."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S007
+Resident complaint: A pipe is leaking in the basement.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S007"", ""category"": ""plumbing"", ""urgency"": ""High"", ""recommended_action"": ""Isolate the affected pipe section and inspect it."", ""expected_resolution"": ""Repair the pipe and check the surrounding area."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S008
+Resident complaint: The water from the tap looks muddy.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S008"", ""category"": ""water supply"", ""urgency"": ""High"", ""recommended_action"": ""Inspect the supply line and collect a water sample for testing."", ""expected_resolution"": ""Identify the contamination source and restore safe water."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S009
+Resident complaint: The lift is stuck between floors.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S009"", ""category"": ""elevator"", ""urgency"": ""Critical"", ""recommended_action"": ""Contact authorised elevator maintenance and follow the emergency procedure."", ""expected_resolution"": ""Safely assist trapped occupants and restore the lift after inspection."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S010
+Resident complaint: The lift door does not close properly.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S010"", ""category"": ""elevator"", ""urgency"": ""High"", ""recommended_action"": ""Stop using the lift and request an authorised inspection."", ""expected_resolution"": ""Repair the door mechanism and test the safety system."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S011
+Resident complaint: The lift makes an unusual grinding noise.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S011"", ""category"": ""elevator"", ""urgency"": ""High"", ""recommended_action"": ""Restrict lift use and arrange a technical inspection."", ""expected_resolution"": ""Identify and repair the mechanical fault."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S012
+Resident complaint: The staircase light is not working.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S012"", ""category"": ""electrical"", ""urgency"": ""Medium"", ""recommended_action"": ""Have maintenance inspect the light and electrical connection."", ""expected_resolution"": ""Replace or repair the faulty lighting safely."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S013
+Resident complaint: There are sparks coming from a wall socket.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S013"", ""category"": ""electrical"", ""urgency"": ""Critical"", ""recommended_action"": ""Keep people away and contact a qualified electrician immediately."", ""expected_resolution"": ""Isolate the unsafe circuit and repair it before reuse."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S014
+Resident complaint: The corridor lights keep switching off.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S014"", ""category"": ""electrical"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the lighting circuit, switches and sensors."", ""expected_resolution"": ""Repair the fault and verify reliable lighting."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S015
+Resident complaint: The power supply keeps going off in one block.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S015"", ""category"": ""electrical"", ""urgency"": ""High"", ""recommended_action"": ""Inspect the block distribution panel and supply connection."", ""expected_resolution"": ""Identify the fault and restore stable power safely."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S016
+Resident complaint: The generator is not starting during a power cut.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S016"", ""category"": ""electrical"", ""urgency"": ""High"", ""recommended_action"": ""Arrange an authorised generator inspection."", ""expected_resolution"": ""Repair the generator and conduct a safe operational test."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S017
+Resident complaint: Garbage has not been collected for two days.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S017"", ""category"": ""cleaning"", ""urgency"": ""Medium"", ""recommended_action"": ""Check the collection schedule and arrange pickup."", ""expected_resolution"": ""Clear the accumulated garbage and resume scheduled collection."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S018
+Resident complaint: The apartment corridor has not been cleaned.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S018"", ""category"": ""cleaning"", ""urgency"": ""Low"", ""recommended_action"": ""Assign housekeeping staff to inspect the corridor."", ""expected_resolution"": ""Clean the corridor and record completion."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S019
+Resident complaint: There is a foul smell near the garbage room.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S019"", ""category"": ""cleaning"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect waste storage and nearby drainage."", ""expected_resolution"": ""Remove waste, clean the area and address the source of the smell."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S020
+Resident complaint: Water is collecting near the building entrance.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S020"", ""category"": ""general maintenance"", ""urgency"": ""High"", ""recommended_action"": ""Inspect the area for drainage blockage or leakage."", ""expected_resolution"": ""Clear the drainage issue and remove standing water."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S021
+Resident complaint: The main entrance door lock is not working.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S021"", ""category"": ""security"", ""urgency"": ""High"", ""recommended_action"": ""Arrange an urgent inspection of the entrance lock."", ""expected_resolution"": ""Repair the lock and verify secure access."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S022
+Resident complaint: An unknown person is repeatedly entering the building.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S022"", ""category"": ""security"", ""urgency"": ""High"", ""recommended_action"": ""Notify building security and review entry records."", ""expected_resolution"": ""Verify the incident and apply the building's access procedure."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S023
+Resident complaint: The CCTV camera near the parking area is offline.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S023"", ""category"": ""security"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the camera power and network connection."", ""expected_resolution"": ""Restore the camera and verify recording."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S024
+Resident complaint: A visitor entry was recorded against the wrong flat.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S024"", ""category"": ""security"", ""urgency"": ""Low"", ""recommended_action"": ""Review the visitor entry with authorised security staff."", ""expected_resolution"": ""Correct the record with an audit note."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S025
+Resident complaint: A fire alarm is sounding in the building.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S025"", ""category"": ""fire and safety"", ""urgency"": ""Critical"", ""recommended_action"": ""Follow the building emergency procedure and contact emergency services if needed."", ""expected_resolution"": ""Verify the cause, protect occupants and restore the alarm only when safe."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S026
+Resident complaint: The emergency exit is blocked by stored items.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S026"", ""category"": ""fire and safety"", ""urgency"": ""High"", ""recommended_action"": ""Keep the exit route clear and notify building management."", ""expected_resolution"": ""Remove the obstruction and verify the exit is accessible."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S027
+Resident complaint: The fire extinguisher inspection date has expired.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S027"", ""category"": ""fire and safety"", ""urgency"": ""High"", ""recommended_action"": ""Arrange inspection by an authorised fire-safety provider."", ""expected_resolution"": ""Service or replace the extinguisher and update its inspection record."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S028
+Resident complaint: The smoke detector keeps giving false alarms.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S028"", ""category"": ""fire and safety"", ""urgency"": ""Medium"", ""recommended_action"": ""Arrange inspection of the detector and its surroundings."", ""expected_resolution"": ""Identify the cause and restore reliable detection."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S029
+Resident complaint: The parking gate is not opening.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S029"", ""category"": ""general maintenance"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the gate motor, sensor and access control."", ""expected_resolution"": ""Repair the gate and test authorised entry."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S030
+Resident complaint: Rainwater is entering through a window frame.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S030"", ""category"": ""general maintenance"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the window seal and surrounding wall."", ""expected_resolution"": ""Seal the opening and check for moisture damage."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S031
+Resident complaint: The rooftop waterproofing is damaged.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S031"", ""category"": ""general maintenance"", ""urgency"": ""High"", ""recommended_action"": ""Inspect the roof surface and identify water entry points."", ""expected_resolution"": ""Repair the waterproofing and test during suitable conditions."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S032
+Resident complaint: The building intercom is not working.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S032"", ""category"": ""general maintenance"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the intercom power and communication wiring."", ""expected_resolution"": ""Repair the connection and test communication."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S033
+Resident complaint: The swimming pool water looks cloudy.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S033"", ""category"": ""cleaning"", ""urgency"": ""High"", ""recommended_action"": ""Restrict pool use until water quality is checked."", ""expected_resolution"": ""Test and treat the water according to pool-safety requirements."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S034
+Resident complaint: The common washroom has no soap or handwash.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S034"", ""category"": ""cleaning"", ""urgency"": ""Low"", ""recommended_action"": ""Ask housekeeping to replenish washroom supplies."", ""expected_resolution"": ""Restock supplies and add them to the regular checklist."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S035
+Resident complaint: A ceiling fan in the common room is wobbling.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S035"", ""category"": ""electrical"", ""urgency"": ""Medium"", ""recommended_action"": ""Switch off the fan and arrange a qualified inspection."", ""expected_resolution"": ""Secure or replace faulty components and test safely."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S036
+Resident complaint: The basement has poor ventilation.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S036"", ""category"": ""general maintenance"", ""urgency"": ""High"", ""recommended_action"": ""Inspect ventilation equipment and airflow."", ""expected_resolution"": ""Restore ventilation and verify adequate airflow."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S037
+Resident complaint: A tree branch is hanging dangerously over the walkway.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S037"", ""category"": ""general maintenance"", ""urgency"": ""High"", ""recommended_action"": ""Restrict access to the affected area and arrange qualified removal."", ""expected_resolution"": ""Remove the hazard safely and inspect nearby branches."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S038
+Resident complaint: The rainwater drain is overflowing.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S038"", ""category"": ""water supply"", ""urgency"": ""High"", ""recommended_action"": ""Inspect the drain for blockage and check water flow."", ""expected_resolution"": ""Clear the blockage and verify drainage."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S039
+Resident complaint: The maintenance request has been marked complete, but the issue remains.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S039"", ""category"": ""general maintenance"", ""urgency"": ""Medium"", ""recommended_action"": ""Reopen the complaint and arrange a follow-up inspection."", ""expected_resolution"": ""Resolve the original issue and obtain resident confirmation."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: English
+Scenario ID: S040
+Resident complaint: The same plumbing problem has occurred again after repair.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S040"", ""category"": ""plumbing"", ""urgency"": ""High"", ""recommended_action"": ""Review the previous repair and inspect the full affected section."", ""expected_resolution"": ""Fix the underlying cause and verify the repair holds."", ""language_detected"": ""English"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S001
+Resident complaint: ಬಾತ್‌ರೂಮ್ ಸೀಲಿಂಗ್‌ನಿಂದ ನೀರು ಸೋರಿಕೆಯಾಗುತ್ತಿದೆ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S001"", ""category"": ""plumbing"", ""urgency"": ""High"", ""recommended_action"": ""Inspect the ceiling and the water line above it."", ""expected_resolution"": ""Repair the leak and check for water damage."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S002
+Resident complaint: ಅಡುಗೆಮನೆಯ ನಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S002"", ""category"": ""plumbing"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the tap, valve and water connection."", ""expected_resolution"": ""Repair or replace the faulty tap component."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S003
+Resident complaint: ಟಾಯ್ಲೆಟ್ ಫ್ಲಷ್ ನಿರಂತರವಾಗಿ ನೀರು ಬಿಡುತ್ತಿದೆ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S003"", ""category"": ""plumbing"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the flush tank and inlet valve."", ""expected_resolution"": ""Repair the flush mechanism and test it."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S004
+Resident complaint: ಮೇಲ್ಛಾವಣಿಯ ನೀರಿನ ಟ್ಯಾಂಕ್‌ನಿಂದ ನೀರು ತುಂಬಿ ಹರಿಯುತ್ತಿದೆ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S004"", ""category"": ""water supply"", ""urgency"": ""High"", ""recommended_action"": ""Inspect the tank level sensor and inlet control."", ""expected_resolution"": ""Repair the control mechanism and prevent further overflow."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S005
+Resident complaint: ನನ್ನ ಅಪಾರ್ಟ್‌ಮೆಂಟ್‌ಗೆ ನೀರು ಬರುತ್ತಿಲ್ಲ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S005"", ""category"": ""water supply"", ""urgency"": ""High"", ""recommended_action"": ""Check the building supply, pump and apartment connection."", ""expected_resolution"": ""Restore the supply and confirm water reaches the apartment."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S006
+Resident complaint: ಬಾತ್‌ರೂಮ್‌ನ ಡ್ರೇನ್ ಮುಚ್ಚಿಹೋಗಿದೆ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S006"", ""category"": ""plumbing"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect and clear the bathroom drain."", ""expected_resolution"": ""Remove the blockage and test drainage."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S007
+Resident complaint: ನೆಲಮಾಳಿಗೆಯ ಪೈಪ್‌ನಿಂದ ನೀರು ಸೋರಿಕೆಯಾಗುತ್ತಿದೆ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S007"", ""category"": ""plumbing"", ""urgency"": ""High"", ""recommended_action"": ""Isolate the affected pipe section and inspect it."", ""expected_resolution"": ""Repair the pipe and check the surrounding area."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S008
+Resident complaint: ನಲ್ಲಿ ನೀರು ಮಣ್ಣಿನಿಂದ ಕೂಡಿದಂತೆ ಕಾಣುತ್ತಿದೆ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S008"", ""category"": ""water supply"", ""urgency"": ""High"", ""recommended_action"": ""Inspect the supply line and collect a water sample for testing."", ""expected_resolution"": ""Identify the contamination source and restore safe water."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S009
+Resident complaint: ಲಿಫ್ಟ್ ಎರಡು ಮಹಡಿಗಳ ನಡುವೆ ಸಿಲುಕಿಕೊಂಡಿದೆ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S009"", ""category"": ""elevator"", ""urgency"": ""Critical"", ""recommended_action"": ""Contact authorised elevator maintenance and follow the emergency procedure."", ""expected_resolution"": ""Safely assist trapped occupants and restore the lift after inspection."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S010
+Resident complaint: ಲಿಫ್ಟ್ ಬಾಗಿಲು ಸರಿಯಾಗಿ ಮುಚ್ಚುತ್ತಿಲ್ಲ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S010"", ""category"": ""elevator"", ""urgency"": ""High"", ""recommended_action"": ""Stop using the lift and request an authorised inspection."", ""expected_resolution"": ""Repair the door mechanism and test the safety system."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S011
+Resident complaint: ಲಿಫ್ಟ್‌ನಿಂದ ವಿಚಿತ್ರವಾದ ಗೀರುವ ಶಬ್ದ ಬರುತ್ತಿದೆ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S011"", ""category"": ""elevator"", ""urgency"": ""High"", ""recommended_action"": ""Restrict lift use and arrange a technical inspection."", ""expected_resolution"": ""Identify and repair the mechanical fault."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S012
+Resident complaint: ಮೆಟ್ಟಿಲಿನ ದೀಪ ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S012"", ""category"": ""electrical"", ""urgency"": ""Medium"", ""recommended_action"": ""Have maintenance inspect the light and electrical connection."", ""expected_resolution"": ""Replace or repair the faulty lighting safely."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S013
+Resident complaint: ಗೋಡೆಯ ವಿದ್ಯುತ್ ಸಾಕೆಟ್‌ನಿಂದ ಕಿಡಿಗಳು ಬರುತ್ತಿವೆ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S013"", ""category"": ""electrical"", ""urgency"": ""Critical"", ""recommended_action"": ""Keep people away and contact a qualified electrician immediately."", ""expected_resolution"": ""Isolate the unsafe circuit and repair it before reuse."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S014
+Resident complaint: ಕಾರಿಡಾರ್ ದೀಪಗಳು ಪದೇ ಪದೇ ಆರಿಹೋಗುತ್ತಿವೆ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S014"", ""category"": ""electrical"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the lighting circuit, switches and sensors."", ""expected_resolution"": ""Repair the fault and verify reliable lighting."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S015
+Resident complaint: ಒಂದು ಬ್ಲಾಕ್‌ನಲ್ಲಿ ವಿದ್ಯುತ್ ಸರಬರಾಜು ಪದೇ ಪದೇ ಸ್ಥಗಿತಗೊಳ್ಳುತ್ತಿದೆ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S015"", ""category"": ""electrical"", ""urgency"": ""High"", ""recommended_action"": ""Inspect the block distribution panel and supply connection."", ""expected_resolution"": ""Identify the fault and restore stable power safely."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S016
+Resident complaint: ವಿದ್ಯುತ್ ಕಡಿತವಾದಾಗ ಜನರೇಟರ್ ಪ್ರಾರಂಭವಾಗುತ್ತಿಲ್ಲ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S016"", ""category"": ""electrical"", ""urgency"": ""High"", ""recommended_action"": ""Arrange an authorised generator inspection."", ""expected_resolution"": ""Repair the generator and conduct a safe operational test."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S017
+Resident complaint: ಎರಡು ದಿನಗಳಿಂದ ಕಸ ಸಂಗ್ರಹಿಸಿಲ್ಲ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S017"", ""category"": ""cleaning"", ""urgency"": ""Medium"", ""recommended_action"": ""Check the collection schedule and arrange pickup."", ""expected_resolution"": ""Clear the accumulated garbage and resume scheduled collection."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S018
+Resident complaint: ಅಪಾರ್ಟ್‌ಮೆಂಟ್ ಕಾರಿಡಾರ್ ಸ್ವಚ್ಛಗೊಳಿಸಿಲ್ಲ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S018"", ""category"": ""cleaning"", ""urgency"": ""Low"", ""recommended_action"": ""Assign housekeeping staff to inspect the corridor."", ""expected_resolution"": ""Clean the corridor and record completion."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S019
+Resident complaint: ಕಸದ ಕೋಣೆಯ ಬಳಿ ದುರ್ವಾಸನೆ ಬರುತ್ತಿದೆ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S019"", ""category"": ""cleaning"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect waste storage and nearby drainage."", ""expected_resolution"": ""Remove waste, clean the area and address the source of the smell."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S020
+Resident complaint: ಕಟ್ಟಡದ ಪ್ರವೇಶದ್ವಾರದ ಬಳಿ ನೀರು ನಿಂತಿದೆ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S020"", ""category"": ""general maintenance"", ""urgency"": ""High"", ""recommended_action"": ""Inspect the area for drainage blockage or leakage."", ""expected_resolution"": ""Clear the drainage issue and remove standing water."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S021
+Resident complaint: ಮುಖ್ಯ ಪ್ರವೇಶದ್ವಾರದ ಬೀಗ ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S021"", ""category"": ""security"", ""urgency"": ""High"", ""recommended_action"": ""Arrange an urgent inspection of the entrance lock."", ""expected_resolution"": ""Repair the lock and verify secure access."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S022
+Resident complaint: ಅಪರಿಚಿತ ವ್ಯಕ್ತಿಯೊಬ್ಬರು ಪದೇ ಪದೇ ಕಟ್ಟಡದೊಳಗೆ ಬರುತ್ತಿದ್ದಾರೆ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S022"", ""category"": ""security"", ""urgency"": ""High"", ""recommended_action"": ""Notify building security and review entry records."", ""expected_resolution"": ""Verify the incident and apply the building's access procedure."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S023
+Resident complaint: ಪಾರ್ಕಿಂಗ್ ಪ್ರದೇಶದ CCTV ಕ್ಯಾಮೆರಾ ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S023"", ""category"": ""security"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the camera power and network connection."", ""expected_resolution"": ""Restore the camera and verify recording."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S024
+Resident complaint: ಸಂದರ್ಶಕರ ಪ್ರವೇಶವನ್ನು ತಪ್ಪಾದ ಫ್ಲಾಟ್ ಸಂಖ್ಯೆಯೊಂದಿಗೆ ದಾಖಲಿಸಲಾಗಿದೆ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S024"", ""category"": ""security"", ""urgency"": ""Low"", ""recommended_action"": ""Review the visitor entry with authorised security staff."", ""expected_resolution"": ""Correct the record with an audit note."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S025
+Resident complaint: ಕಟ್ಟಡದಲ್ಲಿ ಅಗ್ನಿ ಎಚ್ಚರಿಕೆಯ ಸೈರನ್ ಮೊಳಗುತ್ತಿದೆ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S025"", ""category"": ""fire and safety"", ""urgency"": ""Critical"", ""recommended_action"": ""Follow the building emergency procedure and contact emergency services if needed."", ""expected_resolution"": ""Verify the cause, protect occupants and restore the alarm only when safe."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S026
+Resident complaint: ತುರ್ತು ನಿರ್ಗಮನ ದಾರಿಯಲ್ಲಿ ವಸ್ತುಗಳನ್ನು ಇಡಲಾಗಿದೆ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S026"", ""category"": ""fire and safety"", ""urgency"": ""High"", ""recommended_action"": ""Keep the exit route clear and notify building management."", ""expected_resolution"": ""Remove the obstruction and verify the exit is accessible."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S027
+Resident complaint: ಅಗ್ನಿಶಾಮಕ ಉಪಕರಣದ ತಪಾಸಣಾ ದಿನಾಂಕ ಮುಗಿದಿದೆ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S027"", ""category"": ""fire and safety"", ""urgency"": ""High"", ""recommended_action"": ""Arrange inspection by an authorised fire-safety provider."", ""expected_resolution"": ""Service or replace the extinguisher and update its inspection record."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S028
+Resident complaint: ಹೊಗೆ ಪತ್ತೆಹಚ್ಚುವ ಸಾಧನ ಪದೇ ಪದೇ ತಪ್ಪು ಎಚ್ಚರಿಕೆ ನೀಡುತ್ತಿದೆ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S028"", ""category"": ""fire and safety"", ""urgency"": ""Medium"", ""recommended_action"": ""Arrange inspection of the detector and its surroundings."", ""expected_resolution"": ""Identify the cause and restore reliable detection."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S029
+Resident complaint: ಪಾರ್ಕಿಂಗ್ ಗೇಟ್ ತೆರೆಯುತ್ತಿಲ್ಲ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S029"", ""category"": ""general maintenance"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the gate motor, sensor and access control."", ""expected_resolution"": ""Repair the gate and test authorised entry."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S030
+Resident complaint: ಕಿಟಕಿಯ ಚೌಕಟ್ಟಿನ ಮೂಲಕ ಮಳೆನೀರು ಒಳಬರುತ್ತಿದೆ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S030"", ""category"": ""general maintenance"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the window seal and surrounding wall."", ""expected_resolution"": ""Seal the opening and check for moisture damage."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S031
+Resident complaint: ಮೇಲ್ಛಾವಣಿಯ ವಾಟರ್‌ಪ್ರೂಫಿಂಗ್ ಹಾಳಾಗಿದೆ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S031"", ""category"": ""general maintenance"", ""urgency"": ""High"", ""recommended_action"": ""Inspect the roof surface and identify water entry points."", ""expected_resolution"": ""Repair the waterproofing and test during suitable conditions."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S032
+Resident complaint: ಕಟ್ಟಡದ ಇಂಟರ್‌ಕಾಂ ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S032"", ""category"": ""general maintenance"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the intercom power and communication wiring."", ""expected_resolution"": ""Repair the connection and test communication."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S033
+Resident complaint: ಈಜುಕೊಳದ ನೀರು ಮಸುಕಾಗಿ ಕಾಣುತ್ತಿದೆ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S033"", ""category"": ""cleaning"", ""urgency"": ""High"", ""recommended_action"": ""Restrict pool use until water quality is checked."", ""expected_resolution"": ""Test and treat the water according to pool-safety requirements."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S034
+Resident complaint: ಸಾಮಾನ್ಯ ಶೌಚಾಲಯದಲ್ಲಿ ಸೋಪ್ ಅಥವಾ ಹ್ಯಾಂಡ್‌ವಾಶ್ ಇಲ್ಲ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S034"", ""category"": ""cleaning"", ""urgency"": ""Low"", ""recommended_action"": ""Ask housekeeping to replenish washroom supplies."", ""expected_resolution"": ""Restock supplies and add them to the regular checklist."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S035
+Resident complaint: ಸಾಮಾನ್ಯ ಕೊಠಡಿಯ ಸೀಲಿಂಗ್ ಫ್ಯಾನ್ ಅಲುಗಾಡುತ್ತಿದೆ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S035"", ""category"": ""electrical"", ""urgency"": ""Medium"", ""recommended_action"": ""Switch off the fan and arrange a qualified inspection."", ""expected_resolution"": ""Secure or replace faulty components and test safely."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S036
+Resident complaint: ನೆಲಮಾಳಿಗೆಯಲ್ಲಿ ಗಾಳಿಯ ಸಂಚಾರ ಸರಿಯಾಗಿಲ್ಲ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S036"", ""category"": ""general maintenance"", ""urgency"": ""High"", ""recommended_action"": ""Inspect ventilation equipment and airflow."", ""expected_resolution"": ""Restore ventilation and verify adequate airflow."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S037
+Resident complaint: ನಡಿಗೆ ದಾರಿಯ ಮೇಲೆ ಮರದ ಕೊಂಬೆಯೊಂದು ಅಪಾಯಕಾರಿಯಾಗಿ ನೇತಾಡುತ್ತಿದೆ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S037"", ""category"": ""general maintenance"", ""urgency"": ""High"", ""recommended_action"": ""Restrict access to the affected area and arrange qualified removal."", ""expected_resolution"": ""Remove the hazard safely and inspect nearby branches."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S038
+Resident complaint: ಮಳೆನೀರಿನ ಚರಂಡಿಯಿಂದ ನೀರು ತುಂಬಿ ಹರಿಯುತ್ತಿದೆ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S038"", ""category"": ""water supply"", ""urgency"": ""High"", ""recommended_action"": ""Inspect the drain for blockage and check water flow."", ""expected_resolution"": ""Clear the blockage and verify drainage."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S039
+Resident complaint: ನಿರ್ವಹಣಾ ದೂರನ್ನು ಪರಿಹರಿಸಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಿದ್ದಾರೆ, ಆದರೆ ಸಮಸ್ಯೆ ಇನ್ನೂ ಇದೆ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S039"", ""category"": ""general maintenance"", ""urgency"": ""Medium"", ""recommended_action"": ""Reopen the complaint and arrange a follow-up inspection."", ""expected_resolution"": ""Resolve the original issue and obtain resident confirmation."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Kannada
+Scenario ID: S040
+Resident complaint: ದುರಸ್ತಿ ಮಾಡಿದ ನಂತರವೂ ಅದೇ ಪ್ಲಂಬಿಂಗ್ ಸಮಸ್ಯೆ ಮತ್ತೆ ಕಾಣಿಸಿಕೊಂಡಿದೆ.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S040"", ""category"": ""plumbing"", ""urgency"": ""High"", ""recommended_action"": ""Review the previous repair and inspect the full affected section."", ""expected_resolution"": ""Fix the underlying cause and verify the repair holds."", ""language_detected"": ""Kannada"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S001
+Resident complaint: बाथरूम की छत से पानी टपक रहा है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S001"", ""category"": ""plumbing"", ""urgency"": ""High"", ""recommended_action"": ""Inspect the ceiling and the water line above it."", ""expected_resolution"": ""Repair the leak and check for water damage."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S002
+Resident complaint: रसोई का नल काम नहीं कर रहा है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S002"", ""category"": ""plumbing"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the tap, valve and water connection."", ""expected_resolution"": ""Repair or replace the faulty tap component."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S003
+Resident complaint: टॉयलेट का फ्लश लगातार पानी बहा रहा है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S003"", ""category"": ""plumbing"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the flush tank and inlet valve."", ""expected_resolution"": ""Repair the flush mechanism and test it."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S004
+Resident complaint: छत की पानी की टंकी से पानी बाहर बह रहा है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S004"", ""category"": ""water supply"", ""urgency"": ""High"", ""recommended_action"": ""Inspect the tank level sensor and inlet control."", ""expected_resolution"": ""Repair the control mechanism and prevent further overflow."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S005
+Resident complaint: मेरे अपार्टमेंट में पानी की आपूर्ति नहीं हो रही है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S005"", ""category"": ""water supply"", ""urgency"": ""High"", ""recommended_action"": ""Check the building supply, pump and apartment connection."", ""expected_resolution"": ""Restore the supply and confirm water reaches the apartment."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S006
+Resident complaint: बाथरूम की नाली बंद हो गई है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S006"", ""category"": ""plumbing"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect and clear the bathroom drain."", ""expected_resolution"": ""Remove the blockage and test drainage."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S007
+Resident complaint: बेसमेंट में पाइप से पानी लीक हो रहा है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S007"", ""category"": ""plumbing"", ""urgency"": ""High"", ""recommended_action"": ""Isolate the affected pipe section and inspect it."", ""expected_resolution"": ""Repair the pipe and check the surrounding area."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S008
+Resident complaint: नल का पानी गंदला दिखाई दे रहा है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S008"", ""category"": ""water supply"", ""urgency"": ""High"", ""recommended_action"": ""Inspect the supply line and collect a water sample for testing."", ""expected_resolution"": ""Identify the contamination source and restore safe water."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S009
+Resident complaint: लिफ्ट दो मंजिलों के बीच फंस गई है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S009"", ""category"": ""elevator"", ""urgency"": ""Critical"", ""recommended_action"": ""Contact authorised elevator maintenance and follow the emergency procedure."", ""expected_resolution"": ""Safely assist trapped occupants and restore the lift after inspection."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S010
+Resident complaint: लिफ्ट का दरवाजा ठीक से बंद नहीं हो रहा है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S010"", ""category"": ""elevator"", ""urgency"": ""High"", ""recommended_action"": ""Stop using the lift and request an authorised inspection."", ""expected_resolution"": ""Repair the door mechanism and test the safety system."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S011
+Resident complaint: लिफ्ट से अजीब घिसने की आवाज आ रही है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S011"", ""category"": ""elevator"", ""urgency"": ""High"", ""recommended_action"": ""Restrict lift use and arrange a technical inspection."", ""expected_resolution"": ""Identify and repair the mechanical fault."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S012
+Resident complaint: सीढ़ियों की लाइट काम नहीं कर रही है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S012"", ""category"": ""electrical"", ""urgency"": ""Medium"", ""recommended_action"": ""Have maintenance inspect the light and electrical connection."", ""expected_resolution"": ""Replace or repair the faulty lighting safely."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S013
+Resident complaint: दीवार के बिजली सॉकेट से चिंगारियां निकल रही हैं।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S013"", ""category"": ""electrical"", ""urgency"": ""Critical"", ""recommended_action"": ""Keep people away and contact a qualified electrician immediately."", ""expected_resolution"": ""Isolate the unsafe circuit and repair it before reuse."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S014
+Resident complaint: गलियारे की लाइट बार-बार बंद हो रही है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S014"", ""category"": ""electrical"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the lighting circuit, switches and sensors."", ""expected_resolution"": ""Repair the fault and verify reliable lighting."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S015
+Resident complaint: एक ब्लॉक में बिजली बार-बार जा रही है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S015"", ""category"": ""electrical"", ""urgency"": ""High"", ""recommended_action"": ""Inspect the block distribution panel and supply connection."", ""expected_resolution"": ""Identify the fault and restore stable power safely."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S016
+Resident complaint: बिजली जाने पर जनरेटर चालू नहीं हो रहा है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S016"", ""category"": ""electrical"", ""urgency"": ""High"", ""recommended_action"": ""Arrange an authorised generator inspection."", ""expected_resolution"": ""Repair the generator and conduct a safe operational test."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S017
+Resident complaint: दो दिनों से कचरा नहीं उठाया गया है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S017"", ""category"": ""cleaning"", ""urgency"": ""Medium"", ""recommended_action"": ""Check the collection schedule and arrange pickup."", ""expected_resolution"": ""Clear the accumulated garbage and resume scheduled collection."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S018
+Resident complaint: अपार्टमेंट का गलियारा साफ नहीं किया गया है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S018"", ""category"": ""cleaning"", ""urgency"": ""Low"", ""recommended_action"": ""Assign housekeeping staff to inspect the corridor."", ""expected_resolution"": ""Clean the corridor and record completion."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S019
+Resident complaint: कचरा घर के पास से बदबू आ रही है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S019"", ""category"": ""cleaning"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect waste storage and nearby drainage."", ""expected_resolution"": ""Remove waste, clean the area and address the source of the smell."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S020
+Resident complaint: इमारत के प्रवेश द्वार के पास पानी जमा हो रहा है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S020"", ""category"": ""general maintenance"", ""urgency"": ""High"", ""recommended_action"": ""Inspect the area for drainage blockage or leakage."", ""expected_resolution"": ""Clear the drainage issue and remove standing water."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S021
+Resident complaint: मुख्य प्रवेश द्वार का ताला काम नहीं कर रहा है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S021"", ""category"": ""security"", ""urgency"": ""High"", ""recommended_action"": ""Arrange an urgent inspection of the entrance lock."", ""expected_resolution"": ""Repair the lock and verify secure access."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S022
+Resident complaint: एक अनजान व्यक्ति बार-बार इमारत में प्रवेश कर रहा है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S022"", ""category"": ""security"", ""urgency"": ""High"", ""recommended_action"": ""Notify building security and review entry records."", ""expected_resolution"": ""Verify the incident and apply the building's access procedure."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S023
+Resident complaint: पार्किंग क्षेत्र का CCTV कैमरा बंद है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S023"", ""category"": ""security"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the camera power and network connection."", ""expected_resolution"": ""Restore the camera and verify recording."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S024
+Resident complaint: आगंतुक की एंट्री गलत फ्लैट नंबर पर दर्ज की गई है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S024"", ""category"": ""security"", ""urgency"": ""Low"", ""recommended_action"": ""Review the visitor entry with authorised security staff."", ""expected_resolution"": ""Correct the record with an audit note."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S025
+Resident complaint: इमारत में फायर अलार्म बज रहा है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S025"", ""category"": ""fire and safety"", ""urgency"": ""Critical"", ""recommended_action"": ""Follow the building emergency procedure and contact emergency services if needed."", ""expected_resolution"": ""Verify the cause, protect occupants and restore the alarm only when safe."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S026
+Resident complaint: आपातकालीन निकास का रास्ता सामान से बंद है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S026"", ""category"": ""fire and safety"", ""urgency"": ""High"", ""recommended_action"": ""Keep the exit route clear and notify building management."", ""expected_resolution"": ""Remove the obstruction and verify the exit is accessible."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S027
+Resident complaint: अग्निशामक यंत्र की जांच की तारीख समाप्त हो गई है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S027"", ""category"": ""fire and safety"", ""urgency"": ""High"", ""recommended_action"": ""Arrange inspection by an authorised fire-safety provider."", ""expected_resolution"": ""Service or replace the extinguisher and update its inspection record."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S028
+Resident complaint: स्मोक डिटेक्टर बार-बार गलत अलार्म दे रहा है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S028"", ""category"": ""fire and safety"", ""urgency"": ""Medium"", ""recommended_action"": ""Arrange inspection of the detector and its surroundings."", ""expected_resolution"": ""Identify the cause and restore reliable detection."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S029
+Resident complaint: पार्किंग गेट नहीं खुल रहा है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S029"", ""category"": ""general maintenance"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the gate motor, sensor and access control."", ""expected_resolution"": ""Repair the gate and test authorised entry."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S030
+Resident complaint: खिड़की के फ्रेम से बारिश का पानी अंदर आ रहा है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S030"", ""category"": ""general maintenance"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the window seal and surrounding wall."", ""expected_resolution"": ""Seal the opening and check for moisture damage."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S031
+Resident complaint: छत की वॉटरप्रूफिंग खराब हो गई है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S031"", ""category"": ""general maintenance"", ""urgency"": ""High"", ""recommended_action"": ""Inspect the roof surface and identify water entry points."", ""expected_resolution"": ""Repair the waterproofing and test during suitable conditions."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S032
+Resident complaint: इमारत का इंटरकॉम काम नहीं कर रहा है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S032"", ""category"": ""general maintenance"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the intercom power and communication wiring."", ""expected_resolution"": ""Repair the connection and test communication."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S033
+Resident complaint: स्विमिंग पूल का पानी धुंधला दिखाई दे रहा है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S033"", ""category"": ""cleaning"", ""urgency"": ""High"", ""recommended_action"": ""Restrict pool use until water quality is checked."", ""expected_resolution"": ""Test and treat the water according to pool-safety requirements."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S034
+Resident complaint: सामान्य शौचालय में साबुन या हैंडवॉश नहीं है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S034"", ""category"": ""cleaning"", ""urgency"": ""Low"", ""recommended_action"": ""Ask housekeeping to replenish washroom supplies."", ""expected_resolution"": ""Restock supplies and add them to the regular checklist."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S035
+Resident complaint: कॉमन रूम का पंखा हिल रहा है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S035"", ""category"": ""electrical"", ""urgency"": ""Medium"", ""recommended_action"": ""Switch off the fan and arrange a qualified inspection."", ""expected_resolution"": ""Secure or replace faulty components and test safely."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S036
+Resident complaint: बेसमेंट में हवा का उचित आवागमन नहीं हो रहा है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S036"", ""category"": ""general maintenance"", ""urgency"": ""High"", ""recommended_action"": ""Inspect ventilation equipment and airflow."", ""expected_resolution"": ""Restore ventilation and verify adequate airflow."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S037
+Resident complaint: चलने के रास्ते के ऊपर पेड़ की एक डाल खतरनाक तरीके से लटक रही है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S037"", ""category"": ""general maintenance"", ""urgency"": ""High"", ""recommended_action"": ""Restrict access to the affected area and arrange qualified removal."", ""expected_resolution"": ""Remove the hazard safely and inspect nearby branches."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S038
+Resident complaint: बारिश के पानी की नाली से पानी बाहर बह रहा है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S038"", ""category"": ""water supply"", ""urgency"": ""High"", ""recommended_action"": ""Inspect the drain for blockage and check water flow."", ""expected_resolution"": ""Clear the blockage and verify drainage."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S039
+Resident complaint: मेंटेनेंस शिकायत को पूरा बताया गया है, लेकिन समस्या अभी भी है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S039"", ""category"": ""general maintenance"", ""urgency"": ""Medium"", ""recommended_action"": ""Reopen the complaint and arrange a follow-up inspection."", ""expected_resolution"": ""Resolve the original issue and obtain resident confirmation."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Hindi
+Scenario ID: S040
+Resident complaint: मरम्मत के बाद भी वही प्लंबिंग समस्या दोबारा हो गई है।
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S040"", ""category"": ""plumbing"", ""urgency"": ""High"", ""recommended_action"": ""Review the previous repair and inspect the full affected section."", ""expected_resolution"": ""Fix the underlying cause and verify the repair holds."", ""language_detected"": ""Hindi"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S001
+Resident complaint: குளியலறையின் மேற்கூரையிலிருந்து தண்ணீர் கசிகிறது.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S001"", ""category"": ""plumbing"", ""urgency"": ""High"", ""recommended_action"": ""Inspect the ceiling and the water line above it."", ""expected_resolution"": ""Repair the leak and check for water damage."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S002
+Resident complaint: சமையலறைக் குழாய் வேலை செய்யவில்லை.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S002"", ""category"": ""plumbing"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the tap, valve and water connection."", ""expected_resolution"": ""Repair or replace the faulty tap component."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S003
+Resident complaint: கழிப்பறை ஃப்ளஷ் தொடர்ந்து தண்ணீரை வெளியேற்றுகிறது.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S003"", ""category"": ""plumbing"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the flush tank and inlet valve."", ""expected_resolution"": ""Repair the flush mechanism and test it."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S004
+Resident complaint: மேல்தள நீர்த்தொட்டியிலிருந்து தண்ணீர் வழிகிறது.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S004"", ""category"": ""water supply"", ""urgency"": ""High"", ""recommended_action"": ""Inspect the tank level sensor and inlet control."", ""expected_resolution"": ""Repair the control mechanism and prevent further overflow."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S005
+Resident complaint: எனது குடியிருப்பில் தண்ணீர் விநியோகம் இல்லை.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S005"", ""category"": ""water supply"", ""urgency"": ""High"", ""recommended_action"": ""Check the building supply, pump and apartment connection."", ""expected_resolution"": ""Restore the supply and confirm water reaches the apartment."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S006
+Resident complaint: குளியலறை வடிகால் அடைத்துவிட்டது.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S006"", ""category"": ""plumbing"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect and clear the bathroom drain."", ""expected_resolution"": ""Remove the blockage and test drainage."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S007
+Resident complaint: அடித்தளத்தில் உள்ள குழாயிலிருந்து தண்ணீர் கசிகிறது.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S007"", ""category"": ""plumbing"", ""urgency"": ""High"", ""recommended_action"": ""Isolate the affected pipe section and inspect it."", ""expected_resolution"": ""Repair the pipe and check the surrounding area."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S008
+Resident complaint: குழாயிலிருந்து வரும் தண்ணீர் கலங்கலாக உள்ளது.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S008"", ""category"": ""water supply"", ""urgency"": ""High"", ""recommended_action"": ""Inspect the supply line and collect a water sample for testing."", ""expected_resolution"": ""Identify the contamination source and restore safe water."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S009
+Resident complaint: மின்தூக்கி இரண்டு தளங்களுக்கு இடையில் சிக்கியுள்ளது.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S009"", ""category"": ""elevator"", ""urgency"": ""Critical"", ""recommended_action"": ""Contact authorised elevator maintenance and follow the emergency procedure."", ""expected_resolution"": ""Safely assist trapped occupants and restore the lift after inspection."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S010
+Resident complaint: மின்தூக்கியின் கதவு சரியாக மூடவில்லை.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S010"", ""category"": ""elevator"", ""urgency"": ""High"", ""recommended_action"": ""Stop using the lift and request an authorised inspection."", ""expected_resolution"": ""Repair the door mechanism and test the safety system."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S011
+Resident complaint: மின்தூக்கியிலிருந்து விசித்திரமான உராய்வு சத்தம் வருகிறது.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S011"", ""category"": ""elevator"", ""urgency"": ""High"", ""recommended_action"": ""Restrict lift use and arrange a technical inspection."", ""expected_resolution"": ""Identify and repair the mechanical fault."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S012
+Resident complaint: படிக்கட்டில் உள்ள விளக்கு வேலை செய்யவில்லை.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S012"", ""category"": ""electrical"", ""urgency"": ""Medium"", ""recommended_action"": ""Have maintenance inspect the light and electrical connection."", ""expected_resolution"": ""Replace or repair the faulty lighting safely."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S013
+Resident complaint: சுவரிலுள்ள மின் இணைப்பிலிருந்து தீப்பொறிகள் வருகின்றன.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S013"", ""category"": ""electrical"", ""urgency"": ""Critical"", ""recommended_action"": ""Keep people away and contact a qualified electrician immediately."", ""expected_resolution"": ""Isolate the unsafe circuit and repair it before reuse."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S014
+Resident complaint: நடைபாதை விளக்குகள் அடிக்கடி அணைந்து விடுகின்றன.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S014"", ""category"": ""electrical"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the lighting circuit, switches and sensors."", ""expected_resolution"": ""Repair the fault and verify reliable lighting."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S015
+Resident complaint: ஒரு கட்டிடப் பகுதியில் மின்சாரம் அடிக்கடி துண்டிக்கப்படுகிறது.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S015"", ""category"": ""electrical"", ""urgency"": ""High"", ""recommended_action"": ""Inspect the block distribution panel and supply connection."", ""expected_resolution"": ""Identify the fault and restore stable power safely."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S016
+Resident complaint: மின்தடை ஏற்படும் போது ஜெனரேட்டர் இயங்கவில்லை.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S016"", ""category"": ""electrical"", ""urgency"": ""High"", ""recommended_action"": ""Arrange an authorised generator inspection."", ""expected_resolution"": ""Repair the generator and conduct a safe operational test."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S017
+Resident complaint: இரண்டு நாட்களாக குப்பைகள் அகற்றப்படவில்லை.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S017"", ""category"": ""cleaning"", ""urgency"": ""Medium"", ""recommended_action"": ""Check the collection schedule and arrange pickup."", ""expected_resolution"": ""Clear the accumulated garbage and resume scheduled collection."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S018
+Resident complaint: குடியிருப்பின் நடைபாதை சுத்தம் செய்யப்படவில்லை.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S018"", ""category"": ""cleaning"", ""urgency"": ""Low"", ""recommended_action"": ""Assign housekeeping staff to inspect the corridor."", ""expected_resolution"": ""Clean the corridor and record completion."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S019
+Resident complaint: குப்பை அறைக்கு அருகில் துர்நாற்றம் வீசுகிறது.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S019"", ""category"": ""cleaning"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect waste storage and nearby drainage."", ""expected_resolution"": ""Remove waste, clean the area and address the source of the smell."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S020
+Resident complaint: கட்டிடத்தின் நுழைவாயில் அருகே தண்ணீர் தேங்கியுள்ளது.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S020"", ""category"": ""general maintenance"", ""urgency"": ""High"", ""recommended_action"": ""Inspect the area for drainage blockage or leakage."", ""expected_resolution"": ""Clear the drainage issue and remove standing water."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S021
+Resident complaint: முக்கிய நுழைவாயிலின் பூட்டு வேலை செய்யவில்லை.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S021"", ""category"": ""security"", ""urgency"": ""High"", ""recommended_action"": ""Arrange an urgent inspection of the entrance lock."", ""expected_resolution"": ""Repair the lock and verify secure access."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S022
+Resident complaint: தெரியாத ஒருவர் மீண்டும் மீண்டும் கட்டிடத்திற்குள் நுழைகிறார்.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S022"", ""category"": ""security"", ""urgency"": ""High"", ""recommended_action"": ""Notify building security and review entry records."", ""expected_resolution"": ""Verify the incident and apply the building's access procedure."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S023
+Resident complaint: வாகன நிறுத்துமிடத்தின் CCTV கேமரா செயல்படவில்லை.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S023"", ""category"": ""security"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the camera power and network connection."", ""expected_resolution"": ""Restore the camera and verify recording."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S024
+Resident complaint: விருந்தினர் வருகை தவறான வீட்டின் எண்ணில் பதிவு செய்யப்பட்டுள்ளது.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S024"", ""category"": ""security"", ""urgency"": ""Low"", ""recommended_action"": ""Review the visitor entry with authorised security staff."", ""expected_resolution"": ""Correct the record with an audit note."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S025
+Resident complaint: கட்டிடத்தில் தீ எச்சரிக்கை ஒலி கேட்கிறது.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S025"", ""category"": ""fire and safety"", ""urgency"": ""Critical"", ""recommended_action"": ""Follow the building emergency procedure and contact emergency services if needed."", ""expected_resolution"": ""Verify the cause, protect occupants and restore the alarm only when safe."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S026
+Resident complaint: அவசரகால வெளியேறும் பாதையில் பொருட்கள் வைக்கப்பட்டுள்ளன.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S026"", ""category"": ""fire and safety"", ""urgency"": ""High"", ""recommended_action"": ""Keep the exit route clear and notify building management."", ""expected_resolution"": ""Remove the obstruction and verify the exit is accessible."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S027
+Resident complaint: தீயணைப்புக் கருவியின் ஆய்வு தேதி முடிந்துவிட்டது.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S027"", ""category"": ""fire and safety"", ""urgency"": ""High"", ""recommended_action"": ""Arrange inspection by an authorised fire-safety provider."", ""expected_resolution"": ""Service or replace the extinguisher and update its inspection record."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S028
+Resident complaint: புகை கண்டறியும் கருவி அடிக்கடி தவறான எச்சரிக்கை அளிக்கிறது.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S028"", ""category"": ""fire and safety"", ""urgency"": ""Medium"", ""recommended_action"": ""Arrange inspection of the detector and its surroundings."", ""expected_resolution"": ""Identify the cause and restore reliable detection."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S029
+Resident complaint: வாகன நிறுத்துமிடத்தின் நுழைவாயில் திறக்கவில்லை.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S029"", ""category"": ""general maintenance"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the gate motor, sensor and access control."", ""expected_resolution"": ""Repair the gate and test authorised entry."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S030
+Resident complaint: ஜன்னல் சட்டத்தின் வழியாக மழைநீர் உள்ளே வருகிறது.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S030"", ""category"": ""general maintenance"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the window seal and surrounding wall."", ""expected_resolution"": ""Seal the opening and check for moisture damage."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S031
+Resident complaint: மொட்டைமாடியின் நீர்ப்புகா பூச்சு சேதமடைந்துள்ளது.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S031"", ""category"": ""general maintenance"", ""urgency"": ""High"", ""recommended_action"": ""Inspect the roof surface and identify water entry points."", ""expected_resolution"": ""Repair the waterproofing and test during suitable conditions."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S032
+Resident complaint: கட்டிடத்தின் இண்டர்காம் வேலை செய்யவில்லை.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S032"", ""category"": ""general maintenance"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the intercom power and communication wiring."", ""expected_resolution"": ""Repair the connection and test communication."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S033
+Resident complaint: நீச்சல் குளத்தின் தண்ணீர் கலங்கலாக உள்ளது.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S033"", ""category"": ""cleaning"", ""urgency"": ""High"", ""recommended_action"": ""Restrict pool use until water quality is checked."", ""expected_resolution"": ""Test and treat the water according to pool-safety requirements."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S034
+Resident complaint: பொதுக் கழிப்பறையில் சோப்பு அல்லது கை கழுவும் திரவம் இல்லை.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S034"", ""category"": ""cleaning"", ""urgency"": ""Low"", ""recommended_action"": ""Ask housekeeping to replenish washroom supplies."", ""expected_resolution"": ""Restock supplies and add them to the regular checklist."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S035
+Resident complaint: பொது அறையின் மின்விசிறி ஆடுகிறது.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S035"", ""category"": ""electrical"", ""urgency"": ""Medium"", ""recommended_action"": ""Switch off the fan and arrange a qualified inspection."", ""expected_resolution"": ""Secure or replace faulty components and test safely."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S036
+Resident complaint: அடித்தளத்தில் சரியான காற்றோட்டம் இல்லை.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S036"", ""category"": ""general maintenance"", ""urgency"": ""High"", ""recommended_action"": ""Inspect ventilation equipment and airflow."", ""expected_resolution"": ""Restore ventilation and verify adequate airflow."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S037
+Resident complaint: நடைபாதைக்கு மேலே மரக்கிளை ஆபத்தான முறையில் தொங்குகிறது.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S037"", ""category"": ""general maintenance"", ""urgency"": ""High"", ""recommended_action"": ""Restrict access to the affected area and arrange qualified removal."", ""expected_resolution"": ""Remove the hazard safely and inspect nearby branches."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S038
+Resident complaint: மழைநீர் வடிகாலில் இருந்து தண்ணீர் வெளியேறி வழிகிறது.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S038"", ""category"": ""water supply"", ""urgency"": ""High"", ""recommended_action"": ""Inspect the drain for blockage and check water flow."", ""expected_resolution"": ""Clear the blockage and verify drainage."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S039
+Resident complaint: பராமரிப்பு புகார் முடிக்கப்பட்டதாகக் குறிக்கப்பட்டுள்ளது, ஆனால் பிரச்சினை இன்னும் உள்ளது.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S039"", ""category"": ""general maintenance"", ""urgency"": ""Medium"", ""recommended_action"": ""Reopen the complaint and arrange a follow-up inspection."", ""expected_resolution"": ""Resolve the original issue and obtain resident confirmation."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Tamil
+Scenario ID: S040
+Resident complaint: பழுதுபார்த்த பிறகும் அதே குழாய் பிரச்சினை மீண்டும் ஏற்பட்டுள்ளது.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S040"", ""category"": ""plumbing"", ""urgency"": ""High"", ""recommended_action"": ""Review the previous repair and inspect the full affected section."", ""expected_resolution"": ""Fix the underlying cause and verify the repair holds."", ""language_detected"": ""Tamil"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S001
+Resident complaint: బాత్రూమ్ పైకప్పు నుండి నీరు కారుతోంది.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S001"", ""category"": ""plumbing"", ""urgency"": ""High"", ""recommended_action"": ""Inspect the ceiling and the water line above it."", ""expected_resolution"": ""Repair the leak and check for water damage."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S002
+Resident complaint: వంటగది కుళాయి పనిచేయడం లేదు.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S002"", ""category"": ""plumbing"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the tap, valve and water connection."", ""expected_resolution"": ""Repair or replace the faulty tap component."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S003
+Resident complaint: టాయిలెట్ ఫ్లష్ నిరంతరం నీటిని వదులుతోంది.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S003"", ""category"": ""plumbing"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the flush tank and inlet valve."", ""expected_resolution"": ""Repair the flush mechanism and test it."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S004
+Resident complaint: పైకప్పుపై ఉన్న నీటి ట్యాంక్ నుండి నీరు పొంగిపోతోంది.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S004"", ""category"": ""water supply"", ""urgency"": ""High"", ""recommended_action"": ""Inspect the tank level sensor and inlet control."", ""expected_resolution"": ""Repair the control mechanism and prevent further overflow."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S005
+Resident complaint: నా అపార్ట్‌మెంట్‌కు నీటి సరఫరా లేదు.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S005"", ""category"": ""water supply"", ""urgency"": ""High"", ""recommended_action"": ""Check the building supply, pump and apartment connection."", ""expected_resolution"": ""Restore the supply and confirm water reaches the apartment."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S006
+Resident complaint: బాత్రూమ్ డ్రెయిన్ మూసుకుపోయింది.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S006"", ""category"": ""plumbing"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect and clear the bathroom drain."", ""expected_resolution"": ""Remove the blockage and test drainage."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S007
+Resident complaint: బేస్‌మెంట్‌లోని పైపు నుండి నీరు కారుతోంది.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S007"", ""category"": ""plumbing"", ""urgency"": ""High"", ""recommended_action"": ""Isolate the affected pipe section and inspect it."", ""expected_resolution"": ""Repair the pipe and check the surrounding area."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S008
+Resident complaint: కుళాయి నీరు మురికిగా కనిపిస్తోంది.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S008"", ""category"": ""water supply"", ""urgency"": ""High"", ""recommended_action"": ""Inspect the supply line and collect a water sample for testing."", ""expected_resolution"": ""Identify the contamination source and restore safe water."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S009
+Resident complaint: లిఫ్ట్ రెండు అంతస్తుల మధ్య చిక్కుకుపోయింది.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S009"", ""category"": ""elevator"", ""urgency"": ""Critical"", ""recommended_action"": ""Contact authorised elevator maintenance and follow the emergency procedure."", ""expected_resolution"": ""Safely assist trapped occupants and restore the lift after inspection."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S010
+Resident complaint: లిఫ్ట్ తలుపు సరిగ్గా మూసుకోవడం లేదు.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S010"", ""category"": ""elevator"", ""urgency"": ""High"", ""recommended_action"": ""Stop using the lift and request an authorised inspection."", ""expected_resolution"": ""Repair the door mechanism and test the safety system."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S011
+Resident complaint: లిఫ్ట్ నుండి వింతగా రాపిడి శబ్దం వస్తోంది.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S011"", ""category"": ""elevator"", ""urgency"": ""High"", ""recommended_action"": ""Restrict lift use and arrange a technical inspection."", ""expected_resolution"": ""Identify and repair the mechanical fault."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S012
+Resident complaint: మెట్ల దగ్గర లైట్ పనిచేయడం లేదు.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S012"", ""category"": ""electrical"", ""urgency"": ""Medium"", ""recommended_action"": ""Have maintenance inspect the light and electrical connection."", ""expected_resolution"": ""Replace or repair the faulty lighting safely."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S013
+Resident complaint: గోడలోని విద్యుత్ సాకెట్ నుండి నిప్పురవ్వలు వస్తున్నాయి.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S013"", ""category"": ""electrical"", ""urgency"": ""Critical"", ""recommended_action"": ""Keep people away and contact a qualified electrician immediately."", ""expected_resolution"": ""Isolate the unsafe circuit and repair it before reuse."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S014
+Resident complaint: కారిడార్ లైట్లు పదేపదే ఆరిపోతున్నాయి.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S014"", ""category"": ""electrical"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the lighting circuit, switches and sensors."", ""expected_resolution"": ""Repair the fault and verify reliable lighting."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S015
+Resident complaint: ఒక బ్లాక్‌లో విద్యుత్ సరఫరా తరచుగా నిలిచిపోతోంది.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S015"", ""category"": ""electrical"", ""urgency"": ""High"", ""recommended_action"": ""Inspect the block distribution panel and supply connection."", ""expected_resolution"": ""Identify the fault and restore stable power safely."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S016
+Resident complaint: విద్యుత్ పోయినప్పుడు జనరేటర్ ప్రారంభం కావడం లేదు.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S016"", ""category"": ""electrical"", ""urgency"": ""High"", ""recommended_action"": ""Arrange an authorised generator inspection."", ""expected_resolution"": ""Repair the generator and conduct a safe operational test."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S017
+Resident complaint: రెండు రోజులుగా చెత్తను సేకరించలేదు.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S017"", ""category"": ""cleaning"", ""urgency"": ""Medium"", ""recommended_action"": ""Check the collection schedule and arrange pickup."", ""expected_resolution"": ""Clear the accumulated garbage and resume scheduled collection."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S018
+Resident complaint: అపార్ట్‌మెంట్ కారిడార్‌ను శుభ్రం చేయలేదు.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S018"", ""category"": ""cleaning"", ""urgency"": ""Low"", ""recommended_action"": ""Assign housekeeping staff to inspect the corridor."", ""expected_resolution"": ""Clean the corridor and record completion."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S019
+Resident complaint: చెత్త గది దగ్గర దుర్వాసన వస్తోంది.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S019"", ""category"": ""cleaning"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect waste storage and nearby drainage."", ""expected_resolution"": ""Remove waste, clean the area and address the source of the smell."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S020
+Resident complaint: భవనం ప్రవేశద్వారం దగ్గర నీరు నిలిచిపోయింది.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S020"", ""category"": ""general maintenance"", ""urgency"": ""High"", ""recommended_action"": ""Inspect the area for drainage blockage or leakage."", ""expected_resolution"": ""Clear the drainage issue and remove standing water."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S021
+Resident complaint: ప్రధాన ప్రవేశద్వారం తాళం పనిచేయడం లేదు.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S021"", ""category"": ""security"", ""urgency"": ""High"", ""recommended_action"": ""Arrange an urgent inspection of the entrance lock."", ""expected_resolution"": ""Repair the lock and verify secure access."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S022
+Resident complaint: తెలియని వ్యక్తి పదేపదే భవనంలోకి వస్తున్నారు.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S022"", ""category"": ""security"", ""urgency"": ""High"", ""recommended_action"": ""Notify building security and review entry records."", ""expected_resolution"": ""Verify the incident and apply the building's access procedure."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S023
+Resident complaint: పార్కింగ్ ప్రాంతంలోని CCTV కెమెరా పనిచేయడం లేదు.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S023"", ""category"": ""security"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the camera power and network connection."", ""expected_resolution"": ""Restore the camera and verify recording."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S024
+Resident complaint: సందర్శకుడి ప్రవేశం తప్పు ఫ్లాట్ నంబర్‌తో నమోదు చేయబడింది.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S024"", ""category"": ""security"", ""urgency"": ""Low"", ""recommended_action"": ""Review the visitor entry with authorised security staff."", ""expected_resolution"": ""Correct the record with an audit note."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S025
+Resident complaint: భవనంలో ఫైర్ అలారం మోగుతోంది.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S025"", ""category"": ""fire and safety"", ""urgency"": ""Critical"", ""recommended_action"": ""Follow the building emergency procedure and contact emergency services if needed."", ""expected_resolution"": ""Verify the cause, protect occupants and restore the alarm only when safe."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S026
+Resident complaint: అత్యవసర నిష్క్రమణ మార్గంలో వస్తువులు అడ్డంగా ఉన్నాయి.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S026"", ""category"": ""fire and safety"", ""urgency"": ""High"", ""recommended_action"": ""Keep the exit route clear and notify building management."", ""expected_resolution"": ""Remove the obstruction and verify the exit is accessible."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S027
+Resident complaint: అగ్నిమాపక పరికరం తనిఖీ గడువు ముగిసింది.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S027"", ""category"": ""fire and safety"", ""urgency"": ""High"", ""recommended_action"": ""Arrange inspection by an authorised fire-safety provider."", ""expected_resolution"": ""Service or replace the extinguisher and update its inspection record."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S028
+Resident complaint: స్మోక్ డిటెక్టర్ పదేపదే తప్పుడు అలారం ఇస్తోంది.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S028"", ""category"": ""fire and safety"", ""urgency"": ""Medium"", ""recommended_action"": ""Arrange inspection of the detector and its surroundings."", ""expected_resolution"": ""Identify the cause and restore reliable detection."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S029
+Resident complaint: పార్కింగ్ గేట్ తెరుచుకోవడం లేదు.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S029"", ""category"": ""general maintenance"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the gate motor, sensor and access control."", ""expected_resolution"": ""Repair the gate and test authorised entry."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S030
+Resident complaint: కిటికీ ఫ్రేమ్ ద్వారా వర్షపు నీరు లోపలికి వస్తోంది.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S030"", ""category"": ""general maintenance"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the window seal and surrounding wall."", ""expected_resolution"": ""Seal the opening and check for moisture damage."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S031
+Resident complaint: పైకప్పు వాటర్‌ప్రూఫింగ్ దెబ్బతింది.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S031"", ""category"": ""general maintenance"", ""urgency"": ""High"", ""recommended_action"": ""Inspect the roof surface and identify water entry points."", ""expected_resolution"": ""Repair the waterproofing and test during suitable conditions."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S032
+Resident complaint: భవనంలోని ఇంటర్‌కామ్ పనిచేయడం లేదు.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S032"", ""category"": ""general maintenance"", ""urgency"": ""Medium"", ""recommended_action"": ""Inspect the intercom power and communication wiring."", ""expected_resolution"": ""Repair the connection and test communication."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S033
+Resident complaint: ఈత కొలను నీరు మసకగా కనిపిస్తోంది.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S033"", ""category"": ""cleaning"", ""urgency"": ""High"", ""recommended_action"": ""Restrict pool use until water quality is checked."", ""expected_resolution"": ""Test and treat the water according to pool-safety requirements."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S034
+Resident complaint: సాధారణ మరుగుదొడ్డిలో సబ్బు లేదా హ్యాండ్‌వాష్ లేదు.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S034"", ""category"": ""cleaning"", ""urgency"": ""Low"", ""recommended_action"": ""Ask housekeeping to replenish washroom supplies."", ""expected_resolution"": ""Restock supplies and add them to the regular checklist."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S035
+Resident complaint: సాధారణ గదిలోని ఫ్యాన్ ఊగుతోంది.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S035"", ""category"": ""electrical"", ""urgency"": ""Medium"", ""recommended_action"": ""Switch off the fan and arrange a qualified inspection."", ""expected_resolution"": ""Secure or replace faulty components and test safely."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S036
+Resident complaint: బేస్‌మెంట్‌లో సరైన గాలి ప్రసరణ లేదు.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S036"", ""category"": ""general maintenance"", ""urgency"": ""High"", ""recommended_action"": ""Inspect ventilation equipment and airflow."", ""expected_resolution"": ""Restore ventilation and verify adequate airflow."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S037
+Resident complaint: నడిచే దారి పైన చెట్టు కొమ్మ ప్రమాదకరంగా వేలాడుతోంది.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S037"", ""category"": ""general maintenance"", ""urgency"": ""High"", ""recommended_action"": ""Restrict access to the affected area and arrange qualified removal."", ""expected_resolution"": ""Remove the hazard safely and inspect nearby branches."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S038
+Resident complaint: వర్షపు నీటి కాలువ నుండి నీరు పొంగిపోతోంది.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S038"", ""category"": ""water supply"", ""urgency"": ""High"", ""recommended_action"": ""Inspect the drain for blockage and check water flow."", ""expected_resolution"": ""Clear the blockage and verify drainage."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S039
+Resident complaint: నిర్వహణ ఫిర్యాదును పరిష్కరించినట్లు గుర్తించారు, కానీ సమస్య ఇంకా ఉంది.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S039"", ""category"": ""general maintenance"", ""urgency"": ""Medium"", ""recommended_action"": ""Reopen the complaint and arrange a follow-up inspection."", ""expected_resolution"": ""Resolve the original issue and obtain resident confirmation."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
+"You are SmartBuild AI, a building maintenance complaint understanding assistant.
+Reported language: Telugu
+Scenario ID: S040
+Resident complaint: మరమ్మతు చేసిన తర్వాత కూడా అదే ప్లంబింగ్ సమస్య మళ్లీ వచ్చింది.
+Understand the complaint and return the correct structured maintenance classification.","{""scenario_reference"": ""S040"", ""category"": ""plumbing"", ""urgency"": ""High"", ""recommended_action"": ""Review the previous repair and inspect the full affected section."", ""expected_resolution"": ""Fix the underlying cause and verify the repair holds."", ""language_detected"": ""Telugu"", ""data_source"": ""synthetic""}"
