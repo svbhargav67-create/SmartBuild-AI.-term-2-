@@ -19,6 +19,10 @@ import {
   fetchUserAuthorizationState,
   hasAnyAuthorizedRole,
 } from '@/services/auth/membershipService';
+import {
+  createOrganizationWithOwner,
+  type CreateOrganizationOnboardingInput,
+} from '@/services/bms/organizationService';
 import type {
   AuthActionResult,
   BuildingMembershipRecord,
@@ -47,6 +51,9 @@ export interface AuthContextValue {
   switchBuilding: (buildingId: string | null) => void;
   hasRole: (requiredRoles: readonly RoleId[]) => boolean;
   refreshAuthorization: () => Promise<void>;
+  createOrganization: (
+    input: CreateOrganizationOnboardingInput
+  ) => Promise<AuthActionResult<{ organizationId: string }>>;
   acceptInvitation: (rawToken: string) => Promise<AuthActionResult<{ organizationId: string }>>;
   signOut: () => Promise<void>;
   clearSessionExpiredNotice: () => void;
@@ -201,6 +208,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await loadAuthorizationForUser(session.user.id);
   }, [session, loadAuthorizationForUser]);
 
+  const createOrganization = useCallback(
+    async (input: CreateOrganizationOnboardingInput) => {
+      const result = await createOrganizationWithOwner(input);
+      if (result.ok && result.data?.organizationId && session?.user) {
+        await loadAuthorizationForUser(session.user.id);
+        setActiveOrganizationId(result.data.organizationId);
+        setActiveBuildingId(null);
+      }
+      return {
+        ok: result.ok,
+        data: result.data,
+        error: result.error,
+      };
+    },
+    [session, loadAuthorizationForUser]
+  );
+
   const acceptInvitation = useCallback(
     async (rawToken: string) => {
       const result = await acceptOrganizationInvitation(rawToken);
@@ -253,6 +277,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       switchBuilding,
       hasRole,
       refreshAuthorization,
+      createOrganization,
       acceptInvitation,
       signOut,
       clearSessionExpiredNotice,
@@ -275,6 +300,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       switchBuilding,
       hasRole,
       refreshAuthorization,
+      createOrganization,
       acceptInvitation,
       signOut,
       clearSessionExpiredNotice,

@@ -13,15 +13,15 @@ import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { EmptyState } from '@/components/ui/EmptyState';
 import {
+  analyzeComplaintWithHostedAi,
   createComplaint,
   listComplaints,
   listResolutionFeedback,
-  runHonestComplaintTriage,
   submitResolutionFeedback,
   updateComplaint,
   uploadComplaintEvidence,
   verifyResolutionFeedbackRpc,
-  type ComplaintTriagePreview,
+  type ComplaintAiAnalysisResult,
 } from '@/services/bms/complaintService';
 import {
   COMPLAINT_CATEGORY_LABELS,
@@ -53,7 +53,10 @@ function ComplaintsContent({ ctx }: { ctx: WorkspaceContextData }) {
   const [category, setCategory] = useState<ComplaintCategoryDb>('plumbing');
   const [urgency, setUrgency] = useState<ComplaintPriorityDb>('medium');
   const [evidenceFile, setEvidenceFile] = useState<File | null>(null);
-  const [triage, setTriage] = useState<ComplaintTriagePreview | null>(null);
+  const [aiAnalysis, setAiAnalysis] = useState<ComplaintAiAnalysisResult | null>(null);
+  const [analyzingAi, setAnalyzingAi] = useState(false);
+  const [complaintAiMap, setComplaintAiMap] = useState<Record<string, ComplaintAiAnalysisResult>>({});
+  const [analyzingCardId, setAnalyzingCardId] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
   // Resolution feedback form
@@ -85,18 +88,39 @@ function ComplaintsContent({ ctx }: { ctx: WorkspaceContextData }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [organizationId, buildingId, statusFilter]);
 
-  const handleRunTriage = () => {
+  const handleRunAiAnalysis = async () => {
     if (title.trim().length < 3 && description.trim().length < 3) return;
-    const preview = runHonestComplaintTriage({
+    setAnalyzingAi(true);
+    const result = await analyzeComplaintWithHostedAi({
       title,
       description,
       area,
       buildingType: activeBuilding?.buildingType ?? 'apartment',
       language: profile?.preferredLanguage ?? 'en',
+      organizationId: organizationId ?? undefined,
+      buildingId: buildingId ?? undefined,
+      buildingName: activeBuilding?.name,
     });
-    setTriage(preview);
-    setCategory(preview.suggestedCategory);
-    setUrgency(preview.suggestedUrgency);
+    setAnalyzingAi(false);
+    setAiAnalysis(result);
+    setCategory(result.category);
+    setUrgency(result.urgency);
+  };
+
+  const handleAnalyzeExistingComplaint = async (c: ComplaintRecord) => {
+    setAnalyzingCardId(c.id);
+    const result = await analyzeComplaintWithHostedAi({
+      title: c.title,
+      description: c.description,
+      area: c.area ?? undefined,
+      buildingType: activeBuilding?.buildingType ?? 'apartment',
+      language: c.language,
+      organizationId: c.organizationId,
+      buildingId: c.buildingId,
+      buildingName: activeBuilding?.name,
+    });
+    setAnalyzingCardId(null);
+    setComplaintAiMap((prev) => ({ ...prev, [c.id]: result }));
   };
 
   const handleSubmitComplaint = async (e: React.FormEvent) => {
@@ -108,6 +132,19 @@ function ComplaintsContent({ ctx }: { ctx: WorkspaceContextData }) {
     setSubmitting(true);
     setNotice(null);
 
+    const activeAi =
+      aiAnalysis ??
+      (await analyzeComplaintWithHostedAi({
+        title,
+        description,
+        area,
+        buildingType: activeBuilding?.buildingType ?? 'apartment',
+        language: profile?.preferredLanguage ?? 'en',
+        organizationId,
+        buildingId,
+        buildingName: activeBuilding?.name,
+      }));
+
     const res = await createComplaint({
       organizationId,
       buildingId,
@@ -116,8 +153,8 @@ function ComplaintsContent({ ctx }: { ctx: WorkspaceContextData }) {
       title,
       description,
       area,
-      category,
-      urgency,
+      category: aiAnalysis ? category : activeAi.category,
+      urgency: aiAnalysis ? urgency : activeAi.urgency,
     });
 
     if (!res.ok || !res.data) {
@@ -125,6 +162,8 @@ function ComplaintsContent({ ctx }: { ctx: WorkspaceContextData }) {
       setNotice({ tone: 'err', text: res.error ?? 'Failed to submit complaint.' });
       return;
     }
+
+    setComplaintAiMap((prev) => ({ ...prev, [res.data!.id]: activeAi }));
 
     let uploadNote = '';
     if (evidenceFile) {
@@ -146,10 +185,10 @@ function ComplaintsContent({ ctx }: { ctx: WorkspaceContextData }) {
     setDescription('');
     setArea('');
     setEvidenceFile(null);
-    setTriage(null);
+    setAiAnalysis(null);
     setNotice({
       tone: 'ok',
-      text: `Complaint ${res.data.complaintCode} submitted.${uploadNote}`,
+      text: `Complaint ${res.data.complaintCode} submitted (${activeAi.inferenceLabel}).${uploadNote}`,
     });
     await loadData();
   };
@@ -244,18 +283,25 @@ function ComplaintsContent({ ctx }: { ctx: WorkspaceContextData }) {
           <div>
             <h2 className="text-base font-bold text-white">Submit Building Complaint</h2>
             <p className="text-xs text-slate-400">
-              Select a specific building above. Optional pre-triage uses local deterministic rules
-              unless Adaption AI is configured.
+              Powered by Adaption hosted Gemma AI via secure backend proxy, with automatic local
+              deterministic fallback when offline.
             </p>
           </div>
           <Button
             type="button"
             size="sm"
             variant="outline"
-            onClick={handleRunTriage}
-            leftIcon={<Sparkles className="h-3.5 w-3.5 text-sky-400" />}
+            disabled={analyzingAi}
+            onClick={() => void handleRunAiAnalysis()}
+            leftIcon={
+              analyzingAi ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin text-sky-400" />
+              ) : (
+                <Sparkles className="h-3.5 w-3.5 text-sky-400" />
+              )
+            }
           >
-            Run Local Triage
+            {analyzingAi ? 'Analyzing with AI...' : 'Analyze with SmartBuild AI'}
           </Button>
         </div>
 
@@ -339,16 +385,41 @@ function ComplaintsContent({ ctx }: { ctx: WorkspaceContextData }) {
             </div>
           </div>
 
-          {triage ? (
-            <div className="rounded-xl border border-sky-500/30 bg-sky-500/10 p-3 text-xs text-sky-100">
+          {aiAnalysis ? (
+            <div
+              className={`rounded-xl border p-4 text-xs ${
+                aiAnalysis.inferenceSource === 'adaption_model'
+                  ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-100'
+                  : 'border-amber-500/30 bg-amber-500/10 text-amber-100'
+              }`}
+            >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <strong>{triage.inferenceLabel}</strong>
-                <Badge tone="sky">
-                  Suggested: {triage.suggestedCategory} · {triage.suggestedUrgency} (
-                  {Math.round(triage.confidence * 100)}%)
-                </Badge>
+                <strong className="text-white">{aiAnalysis.inferenceLabel}</strong>
+                <div className="flex flex-wrap gap-1.5">
+                  <Badge tone="sky">Category: {COMPLAINT_CATEGORY_LABELS[aiAnalysis.category]}</Badge>
+                  <Badge tone={aiAnalysis.priority === 'CRITICAL' || aiAnalysis.priority === 'HIGH' ? 'amber' : 'emerald'}>
+                    Priority: {aiAnalysis.priority} ({aiAnalysis.urgency})
+                  </Badge>
+                  <Badge tone={aiAnalysis.escalationRequired ? 'amber' : 'neutral'}>
+                    {aiAnalysis.escalationRequired ? 'Escalation Required' : 'Standard Handling'}
+                  </Badge>
+                </div>
               </div>
-              <p className="mt-1 text-slate-300">{triage.explanation}</p>
+              <p className="mt-2 font-medium text-white">Summary: {aiAnalysis.summary}</p>
+              <p className="mt-1 text-slate-300">{aiAnalysis.explanation}</p>
+              {aiAnalysis.escalationRequired && aiAnalysis.escalationReason ? (
+                <p className="mt-1 text-amber-200">
+                  <strong>Escalation:</strong> {aiAnalysis.escalationReason}
+                </p>
+              ) : null}
+              <div className="mt-2">
+                <strong className="text-slate-200">Recommended Corrective Actions:</strong>
+                <ul className="mt-1 list-disc space-y-0.5 pl-4 text-slate-300">
+                  {aiAnalysis.recommendedActions.map((act, i) => (
+                    <li key={i}>{act}</li>
+                  ))}
+                </ul>
+              </div>
             </div>
           ) : null}
 
@@ -415,24 +486,67 @@ function ComplaintsContent({ ctx }: { ctx: WorkspaceContextData }) {
                     </p>
                   </div>
 
-                  {capabilities.canManageComplaints ? (
-                    <div className="flex flex-wrap gap-1.5">
-                      {(['assigned', 'in_progress', 'resolved', 'closed'] as ComplaintStatusDb[]).map(
-                        (st) =>
-                          st !== c.status ? (
-                            <button
-                              key={st}
-                              type="button"
-                              onClick={() => void handleStatusChange(c, st)}
-                              className="rounded-lg border border-slate-700 px-2 py-1 text-[11px] text-slate-200 hover:border-sky-500 hover:bg-sky-500/10"
-                            >
-                              Mark {COMPLAINT_STATUS_LABELS[st]}
-                            </button>
-                          ) : null
+                  <div className="flex flex-wrap gap-1.5">
+                    <button
+                      type="button"
+                      disabled={analyzingCardId === c.id}
+                      onClick={() => void handleAnalyzeExistingComplaint(c)}
+                      className="inline-flex items-center gap-1 rounded-lg border border-sky-500/40 px-2 py-1 text-[11px] text-sky-300 hover:bg-sky-500/10 disabled:opacity-50"
+                    >
+                      {analyzingCardId === c.id ? (
+                        <Loader2 className="h-3 w-3 animate-spin" />
+                      ) : (
+                        <Sparkles className="h-3 w-3" />
                       )}
-                    </div>
-                  ) : null}
+                      AI Analyze
+                    </button>
+                    {capabilities.canManageComplaints
+                      ? (['assigned', 'in_progress', 'resolved', 'closed'] as ComplaintStatusDb[]).map(
+                          (st) =>
+                            st !== c.status ? (
+                              <button
+                                key={st}
+                                type="button"
+                                onClick={() => void handleStatusChange(c, st)}
+                                className="rounded-lg border border-slate-700 px-2 py-1 text-[11px] text-slate-200 hover:border-sky-500 hover:bg-sky-500/10"
+                              >
+                                Mark {COMPLAINT_STATUS_LABELS[st]}
+                              </button>
+                            ) : null
+                        )
+                      : null}
+                  </div>
                 </div>
+
+                {complaintAiMap[c.id] ? (
+                  <div className="mt-3 rounded-lg border border-slate-700/80 bg-obsidian-900/90 p-3 text-[11px]">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <Badge
+                        tone={
+                          complaintAiMap[c.id].inferenceSource === 'adaption_model'
+                            ? 'emerald'
+                            : 'amber'
+                        }
+                      >
+                        {complaintAiMap[c.id].inferenceLabel}
+                      </Badge>
+                      <div className="flex flex-wrap gap-1.5">
+                        <Badge tone="sky">Priority: {complaintAiMap[c.id].priority}</Badge>
+                        {complaintAiMap[c.id].escalationRequired ? (
+                          <Badge tone="amber">Escalation Required</Badge>
+                        ) : null}
+                      </div>
+                    </div>
+                    <p className="mt-1.5 text-slate-200">
+                      <strong>Summary:</strong> {complaintAiMap[c.id].summary}
+                    </p>
+                    <ul className="mt-1 list-disc space-y-0.5 pl-4 text-slate-400">
+                      {complaintAiMap[c.id].recommendedActions.map((act, idx) => (
+                        <li key={idx}>{act}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
               </div>
             ))}
           </div>

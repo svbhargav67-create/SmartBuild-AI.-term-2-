@@ -29,6 +29,70 @@ import {
 // Organizations
 // ---------------------------------------------------------------------------
 
+export interface CreateOrganizationOnboardingInput {
+  name: string;
+  organizationType: string;
+  currencyCode: string;
+  contactEmail?: string;
+  contactPhone?: string;
+  address?: string;
+}
+
+/**
+ * Atomically creates a brand-new organization and assigns the authenticated
+ * caller as its initial `organization_owner` via the SECURITY DEFINER RPC
+ * `public.create_organization_with_owner`.
+ *
+ * Never passes a client user ID or role, never bypasses RLS, and never
+ * attaches the caller to an existing organization.
+ */
+export async function createOrganizationWithOwner(
+  input: CreateOrganizationOnboardingInput,
+  clientOverride?: SupabaseClient | null
+): Promise<ServiceResult<{ organizationId: string }>> {
+  const name = input.name.trim();
+  const organizationType = input.organizationType.trim();
+  const currencyCode = input.currencyCode.trim().toUpperCase();
+  const contactEmail = input.contactEmail?.trim() || null;
+  const contactPhone = input.contactPhone?.trim() || null;
+  const address = input.address?.trim() || null;
+
+  if (name.length < 2) {
+    return { ok: false, error: 'Organization name must be at least 2 characters.' };
+  }
+  if (organizationType.length < 2) {
+    return { ok: false, error: 'Organization type must be at least 2 characters.' };
+  }
+  if (!isValidCurrencyCode(currencyCode)) {
+    return {
+      ok: false,
+      error: 'Currency code must be a valid 3-letter ISO-4217 code (e.g., INR, USD).',
+    };
+  }
+  if (contactEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail)) {
+    return { ok: false, error: 'Please provide a valid contact email address.' };
+  }
+
+  const client = resolveBmsClient(clientOverride);
+  if (!client) return { ok: false, error: 'Supabase client is not configured.' };
+
+  const { data, error } = await client.rpc('create_organization_with_owner', {
+    p_name: name,
+    p_organization_type: organizationType,
+    p_currency_code: currencyCode,
+    p_contact_email: contactEmail,
+    p_contact_phone: contactPhone,
+    p_address: address,
+  });
+
+  if (error || !data) {
+    const formatted = formatSupabaseError(error, 'Failed to register organization.');
+    return { ok: false, error: formatted.message, code: formatted.code };
+  }
+
+  return { ok: true, data: { organizationId: String(data) } };
+}
+
 export async function fetchOrganizationDetail(
   organizationId: string,
   clientOverride?: SupabaseClient | null

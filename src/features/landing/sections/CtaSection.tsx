@@ -1,8 +1,11 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Building2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
+import { useAuth } from '@/features/auth/AuthContext';
 
 export function CtaSection() {
+  const { isAuthenticated } = useAuth();
+
   return (
     <section className="relative border-t border-slate-800/70 bg-obsidian-950 py-24">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
@@ -18,14 +21,14 @@ export function CtaSection() {
             pre-filled demo records, and invite your team with strict role-based isolation.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
-            <Link to="/register">
+            <Link to={isAuthenticated ? '/account' : '/register'}>
               <Button size="lg" rightIcon={<ArrowRight className="h-4 w-4" />}>
                 Register Organization
               </Button>
             </Link>
-            <Link to="/login">
+            <Link to={isAuthenticated ? '/workspace' : '/login'}>
               <Button variant="outline" size="lg">
-                Sign In to Workspace
+                {isAuthenticated ? 'Open Operations Workspace' : 'Sign In to Workspace'}
               </Button>
             </Link>
           </div>

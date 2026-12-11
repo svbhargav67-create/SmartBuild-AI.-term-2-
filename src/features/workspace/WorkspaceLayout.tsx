@@ -289,12 +289,22 @@ export function WorkspaceLayout({
         {!activeOrganizationId ? (
           <EmptyState
             icon={<Building2 className="h-5 w-5" />}
-            title="Select an organization to continue"
-            description="Choose an authorized organization above, or accept an organization invitation from your Account Workspace. All data is strictly tenant-isolated via PostgreSQL RLS."
+            title={
+              organizations.length === 0
+                ? 'No organization assigned yet'
+                : 'Select an organization to continue'
+            }
+            description={
+              organizations.length === 0
+                ? 'Register your own organization to become its initial Organization Owner, or accept an invitation token from your Account Workspace. All data is strictly tenant-isolated via PostgreSQL RLS.'
+                : 'Choose an authorized organization above to load your buildings and operational modules.'
+            }
             action={
               <Link to="/account">
-                <Button size="sm" variant="outline">
-                  Go to Account & Invitations
+                <Button size="sm">
+                  {organizations.length === 0
+                    ? 'Register Organization or Accept Invite'
+                    : 'Go to Account & Invitations'}
                 </Button>
               </Link>
             }

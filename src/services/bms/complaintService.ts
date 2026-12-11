@@ -3,6 +3,7 @@ import type { BuildingType } from '../../types/organization.ts';
 import type { SupportedLanguageCode } from '../../types/ai.ts';
 import { analyzeComplaintLocally } from '../../features/intelligence/engine/complaintEngine.ts';
 import { adaptionClient } from '../adaption/adaptionClient.ts';
+import { env } from '../../config/env.ts';
 import {
   formatSupabaseError,
   generateComplaintCode,
@@ -128,6 +129,282 @@ export function runHonestComplaintTriage(params: {
       ? 'Local deterministic pre-triage (Adaption endpoint configured for backend pipeline)'
       : 'Local deterministic analysis (Adaption AI endpoint not configured)',
   };
+}
+
+export type AiPriorityTier = 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
+
+export interface ComplaintAiAnalysisResult {
+  category: ComplaintCategoryDb;
+  priority: AiPriorityTier;
+  urgency: ComplaintPriorityDb;
+  summary: string;
+  recommendedActions: string[];
+  escalationRequired: boolean;
+  escalationReason: string | null;
+  explanation: string;
+  inferenceSource: 'adaption_model' | 'local_rule_engine';
+  modelIdentifier: string | null;
+  inferenceLabel: string;
+  fallbackTriggered: boolean;
+  fallbackReason: string | null;
+}
+
+const URGENCY_TO_PRIORITY_TIER: Record<ComplaintPriorityDb, AiPriorityTier> = {
+  low: 'LOW',
+  medium: 'MEDIUM',
+  high: 'HIGH',
+  emergency: 'CRITICAL',
+};
+
+export const ADAPTION_EDGE_FUNCTION_NAME = 'adaption-complaint-analyze';
+
+const VALID_AI_CATEGORIES: readonly ComplaintCategoryDb[] = [
+  'plumbing',
+  'electrical',
+  'lift_elevator',
+  'cleaning',
+  'water_supply',
+  'internet_wifi',
+  'security',
+  'other',
+];
+
+function normalizeHostedAiResponse(
+  rawBody: unknown,
+  params: { title: string },
+  buildFallback: (reason: string) => ComplaintAiAnalysisResult,
+  sourceLabel: string
+): ComplaintAiAnalysisResult {
+  if (!rawBody || typeof rawBody !== 'object') {
+    return buildFallback(`Invalid response format from ${sourceLabel}.`);
+  }
+
+  const body = rawBody as {
+    ok?: boolean;
+    error?: string;
+    data?: Partial<ComplaintAiAnalysisResult>;
+  };
+
+  if (!body.ok || !body.data || typeof body.data !== 'object') {
+    return buildFallback(body.error ?? `Invalid response from ${sourceLabel}.`);
+  }
+
+  const d = body.data;
+  if (
+    typeof d.category !== 'string' ||
+    !VALID_AI_CATEGORIES.includes(d.category as ComplaintCategoryDb) ||
+    typeof d.summary !== 'string' ||
+    d.summary.trim().length === 0
+  ) {
+    return buildFallback(`Incomplete or invalid classification payload from ${sourceLabel}.`);
+  }
+
+  const category = d.category as ComplaintCategoryDb;
+
+  const urgency: ComplaintPriorityDb = (['low', 'medium', 'high', 'emergency'] as const).includes(
+    d.urgency as ComplaintPriorityDb
+  )
+    ? (d.urgency as ComplaintPriorityDb)
+    : 'medium';
+
+  const priority: AiPriorityTier = (['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'] as const).includes(
+    d.priority as AiPriorityTier
+  )
+    ? (d.priority as AiPriorityTier)
+    : URGENCY_TO_PRIORITY_TIER[urgency];
+
+  const modelId = d.modelIdentifier ?? 'gemma-4-26b-a4b-it';
+
+  return {
+    category,
+    priority,
+    urgency,
+    summary: d.summary.trim() || params.title,
+    recommendedActions:
+      Array.isArray(d.recommendedActions) && d.recommendedActions.length > 0
+        ? d.recommendedActions
+        : ['Inspect reported issue and schedule maintenance follow-up.'],
+    escalationRequired: Boolean(d.escalationRequired),
+    escalationReason: d.escalationReason ?? null,
+    explanation: d.explanation ?? `Classified by ${modelId}.`,
+    inferenceSource: 'adaption_model',
+    modelIdentifier: modelId,
+    inferenceLabel: `Live Adaption AI (${modelId})`,
+    fallbackTriggered: false,
+    fallbackReason: null,
+  };
+}
+
+/**
+ * Invokes Adaption's hosted `gemma-4-26b-a4b-it` complaint analysis through:
+ * 1. The centralized Supabase client (`functions.invoke('adaption-complaint-analyze')`)
+ *    with the authenticated user's JWT and Supabase publishable project API key, OR
+ * 2. An explicit proxy URL (`options.proxyUrl` or `VITE_ADAPTION_PROXY_URL`, including
+ *    the local development proxy `/api/complaints/analyze`).
+ *
+ * Never uses secret keys in frontend code. Falls back cleanly to deterministic
+ * local analysis if authentication is missing or the backend is unavailable.
+ */
+export async function analyzeComplaintWithHostedAi(
+  params: {
+    title: string;
+    description: string;
+    buildingType: BuildingType;
+    language: SupportedLanguageCode;
+    area?: string;
+    organizationId?: string;
+    buildingId?: string;
+    buildingName?: string;
+  },
+  options?: {
+    proxyUrl?: string;
+    accessToken?: string | null;
+    supabasePublishableKey?: string | null;
+    clientOverride?: SupabaseClient | null;
+    fetchImpl?: typeof fetch;
+    timeoutMs?: number;
+  }
+): Promise<ComplaintAiAnalysisResult> {
+  const explicitProxyUrl = options?.proxyUrl ?? env.adaptionProxyUrl ?? null;
+  const fetchImpl = options?.fetchImpl ?? globalThis.fetch;
+  const timeoutMs = options?.timeoutMs ?? 25_000;
+  const supabaseClient = resolveBmsClient(options?.clientOverride);
+  const publishableKey = options?.supabasePublishableKey ?? env.supabasePublishableKey ?? null;
+
+  const buildFallback = (reason: string): ComplaintAiAnalysisResult => {
+    const local = runHonestComplaintTriage(params);
+    const priority = URGENCY_TO_PRIORITY_TIER[local.suggestedUrgency];
+    const escalationRequired = priority === 'CRITICAL' || priority === 'HIGH';
+    return {
+      category: local.suggestedCategory,
+      priority,
+      urgency: local.suggestedUrgency,
+      summary: `${params.title.trim()}${params.area ? ` (${params.area.trim()})` : ''}: ${params.description.trim().slice(0, 140)}`,
+      recommendedActions: [local.recommendedAction],
+      escalationRequired,
+      escalationReason: escalationRequired
+        ? `Urgency assessed as ${priority}; Building Manager review recommended.`
+        : null,
+      explanation: local.explanation,
+      inferenceSource: 'local_rule_engine',
+      modelIdentifier: null,
+      inferenceLabel: 'Local Deterministic Fallback (Hosted AI unavailable)',
+      fallbackTriggered: true,
+      fallbackReason: reason,
+    };
+  };
+
+  let accessToken = options?.accessToken ?? null;
+  if (accessToken === null && options?.accessToken === undefined && supabaseClient) {
+    try {
+      const { data } = await supabaseClient.auth.getSession();
+      accessToken = data?.session?.access_token ?? null;
+    } catch {
+      accessToken = null;
+    }
+  }
+
+  if (!accessToken) {
+    return buildFallback(
+      'Authenticated Supabase session required for hosted AI analysis; fell back to local deterministic analysis.'
+    );
+  }
+
+  const requestPayload = {
+    title: params.title,
+    description: params.description,
+    buildingType: params.buildingType,
+    language: params.language,
+    area: params.area,
+  };
+
+  // Path 1: Centralized Supabase Edge Function invocation (`adaption-complaint-analyze`)
+  if (!explicitProxyUrl && supabaseClient) {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try {
+      const headers: Record<string, string> = {
+        Authorization: `Bearer ${accessToken}`,
+      };
+      if (publishableKey) {
+        headers.apikey = publishableKey;
+      }
+
+      const timeoutPromise = new Promise<never>((_, reject) => {
+        timer = setTimeout(
+          () => reject(new Error('Supabase Edge Function request timed out.')),
+          timeoutMs
+        );
+      });
+
+      const { data, error } = await Promise.race([
+        supabaseClient.functions.invoke(ADAPTION_EDGE_FUNCTION_NAME, {
+          body: requestPayload,
+          headers,
+        }),
+        timeoutPromise,
+      ]);
+
+      if (error) {
+        return buildFallback(
+          error.message || `Supabase Edge Function ${ADAPTION_EDGE_FUNCTION_NAME} failed.`
+        );
+      }
+
+      return normalizeHostedAiResponse(
+        data,
+        params,
+        buildFallback,
+        `Supabase Edge Function (${ADAPTION_EDGE_FUNCTION_NAME})`
+      );
+    } catch (err) {
+      return buildFallback(
+        err instanceof Error
+          ? err.message
+          : `Unable to reach Supabase Edge Function ${ADAPTION_EDGE_FUNCTION_NAME}.`
+      );
+    } finally {
+      if (timer !== undefined) clearTimeout(timer);
+    }
+  }
+
+  // Path 2: Explicit proxy URL or local development proxy (`/api/complaints/analyze`)
+  if (typeof fetchImpl !== 'function') {
+    return buildFallback('Fetch API unavailable in this runtime.');
+  }
+
+  const endpoint = explicitProxyUrl ?? '/api/complaints/analyze';
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+  try {
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${accessToken}`,
+    };
+    if (publishableKey && endpoint.includes('.supabase.co/functions/v1/')) {
+      headers.apikey = publishableKey;
+    }
+
+    const resp = await fetchImpl(endpoint, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(requestPayload),
+      signal: controller.signal,
+    });
+
+    if (!resp.ok) {
+      return buildFallback(`Backend AI proxy returned HTTP ${resp.status}.`);
+    }
+
+    const body = (await resp.json()) as unknown;
+    return normalizeHostedAiResponse(body, params, buildFallback, 'backend AI proxy');
+  } catch (err) {
+    return buildFallback(
+      err instanceof Error ? err.message : 'Unable to reach hosted AI backend proxy.'
+    );
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 export async function listComplaints(

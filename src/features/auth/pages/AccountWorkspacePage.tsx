@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Building2,
   ShieldCheck,
@@ -7,6 +8,8 @@ import {
   AlertTriangle,
   RefreshCw,
   Loader2,
+  PlusCircle,
+  ArrowRight,
 } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
@@ -30,6 +33,7 @@ export function AccountWorkspacePage() {
     switchOrganization,
     switchBuilding,
     refreshAuthorization,
+    createOrganization,
     acceptInvitation,
     signOut,
   } = useAuth();
@@ -39,6 +43,16 @@ export function AccountWorkspacePage() {
   const [inviteMessage, setInviteMessage] = useState<{ tone: 'ok' | 'err'; text: string } | null>(
     null
   );
+  const [orgName, setOrgName] = useState('');
+  const [orgType, setOrgType] = useState('Property Management');
+  const [orgCurrency, setOrgCurrency] = useState('INR');
+  const [orgPhone, setOrgPhone] = useState('');
+  const [orgAddress, setOrgAddress] = useState('');
+  const [orgCreateBusy, setOrgCreateBusy] = useState(false);
+  const [orgCreateMessage, setOrgCreateMessage] = useState<{
+    tone: 'ok' | 'err';
+    text: string;
+  } | null>(null);
   const [refreshing, setRefreshing] = useState(false);
   const [orgBuildings, setOrgBuildings] = useState<BuildingDetail[]>([]);
   const [buildingsLoading, setBuildingsLoading] = useState(false);
@@ -98,6 +112,37 @@ export function AccountWorkspacePage() {
         buildingType: m.buildingType,
         roleLabel: m.role,
       }));
+
+  const handleCreateOrganization = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setOrgCreateMessage(null);
+    setOrgCreateBusy(true);
+    const res = await createOrganization({
+      name: orgName,
+      organizationType: orgType,
+      currencyCode: orgCurrency,
+      contactEmail: profile?.email ?? user?.email ?? undefined,
+      contactPhone: orgPhone.trim() || undefined,
+      address: orgAddress.trim() || undefined,
+    });
+    setOrgCreateBusy(false);
+
+    if (!res.ok) {
+      setOrgCreateMessage({
+        tone: 'err',
+        text: res.error ?? 'Unable to register organization.',
+      });
+      return;
+    }
+
+    setOrgName('');
+    setOrgPhone('');
+    setOrgAddress('');
+    setOrgCreateMessage({
+      tone: 'ok',
+      text: 'Organization registered! You have been assigned as Organization Owner and your workspace is ready.',
+    });
+  };
 
   const handleAcceptInvite = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -238,6 +283,134 @@ export function AccountWorkspacePage() {
             >
               {inviteBusy ? 'Verifying Token...' : 'Accept Invitation'}
             </Button>
+          </form>
+        </Card>
+
+        {/* Register New Organization (Atomic Server-Side RPC) */}
+        <Card className="lg:col-span-12">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-base font-bold text-white">Register New Organization</h2>
+              <p className="mt-1 text-xs text-slate-400">
+                Create your own SmartBuild AI organization atomically via PostgreSQL{' '}
+                <code>create_organization_with_owner</code>. Your confirmed account becomes the
+                initial Organization Owner with full tenant isolation.
+              </p>
+            </div>
+            <PlusCircle className="h-5 w-5 text-sky-400" />
+          </div>
+
+          <form onSubmit={handleCreateOrganization} className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            <div>
+              <label htmlFor="onboard-org-name" className="block text-xs font-medium text-slate-300">
+                Organization Name *
+              </label>
+              <input
+                id="onboard-org-name"
+                type="text"
+                required
+                minLength={2}
+                value={orgName}
+                onChange={(e) => setOrgName(e.target.value)}
+                placeholder="e.g. Skyline Estates"
+                className="mt-1 w-full rounded-xl border border-slate-700/80 bg-obsidian-950 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-sky-500 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="onboard-org-type" className="block text-xs font-medium text-slate-300">
+                Organization Type *
+              </label>
+              <input
+                id="onboard-org-type"
+                type="text"
+                required
+                minLength={2}
+                value={orgType}
+                onChange={(e) => setOrgType(e.target.value)}
+                placeholder="e.g. Property Management, Hostel Group"
+                className="mt-1 w-full rounded-xl border border-slate-700/80 bg-obsidian-950 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-sky-500 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="onboard-org-currency" className="block text-xs font-medium text-slate-300">
+                Currency (ISO-4217) *
+              </label>
+              <input
+                id="onboard-org-currency"
+                type="text"
+                required
+                maxLength={3}
+                value={orgCurrency}
+                onChange={(e) => setOrgCurrency(e.target.value.toUpperCase())}
+                placeholder="INR"
+                className="mt-1 w-full rounded-xl border border-slate-700/80 bg-obsidian-950 px-3 py-2 text-sm uppercase text-white placeholder-slate-500 focus:border-sky-500 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="onboard-org-phone" className="block text-xs font-medium text-slate-300">
+                Contact Phone (Optional)
+              </label>
+              <input
+                id="onboard-org-phone"
+                type="text"
+                value={orgPhone}
+                onChange={(e) => setOrgPhone(e.target.value)}
+                placeholder="+91 ..."
+                className="mt-1 w-full rounded-xl border border-slate-700/80 bg-obsidian-950 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-sky-500 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="onboard-org-address" className="block text-xs font-medium text-slate-300">
+                Address (Optional)
+              </label>
+              <input
+                id="onboard-org-address"
+                type="text"
+                value={orgAddress}
+                onChange={(e) => setOrgAddress(e.target.value)}
+                placeholder="City, State"
+                className="mt-1 w-full rounded-xl border border-slate-700/80 bg-obsidian-950 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-sky-500 focus:outline-none"
+              />
+            </div>
+
+            {orgCreateMessage ? (
+              <div
+                className={`sm:col-span-2 lg:col-span-5 rounded-xl border px-3.5 py-2.5 text-xs ${
+                  orgCreateMessage.tone === 'ok'
+                    ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-200'
+                    : 'border-rose-500/30 bg-rose-500/10 text-rose-200'
+                }`}
+              >
+                {orgCreateMessage.text}
+              </div>
+            ) : null}
+
+            <div className="sm:col-span-2 lg:col-span-5 flex flex-wrap items-center gap-3 pt-1">
+              <Button
+                type="submit"
+                size="sm"
+                disabled={orgCreateBusy || orgName.trim().length < 2}
+                leftIcon={orgCreateBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <PlusCircle className="h-4 w-4" />}
+              >
+                {orgCreateBusy ? 'Registering Organization...' : 'Register Organization'}
+              </Button>
+              {organizations.length > 0 ? (
+                <Link to="/workspace">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    rightIcon={<ArrowRight className="h-3.5 w-3.5" />}
+                  >
+                    Open Operations Workspace
+                  </Button>
+                </Link>
+              ) : null}
+            </div>
           </form>
         </Card>
 

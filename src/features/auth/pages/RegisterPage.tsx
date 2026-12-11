@@ -1,15 +1,17 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { UserPlus, Loader2, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { StatusIndicator } from '@/components/ui/StatusIndicator';
 import { env } from '@/config/env';
+import { useAuth } from '@/features/auth/AuthContext';
 import { SUPPORTED_AI_LANGUAGES, type SupportedLanguageCode } from '@/types/ai';
 import { MIN_PASSWORD_LENGTH, signUpWithEmail } from '@/services/auth/authService';
 
 export function RegisterPage() {
   const navigate = useNavigate();
+  const { isAuthenticated, isLoading } = useAuth();
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -52,6 +54,10 @@ export function RegisterPage() {
     navigate('/account', { replace: true });
   };
 
+  if (!isLoading && isAuthenticated) {
+    return <Navigate to="/account" replace />;
+  }
+
   return (
     <main className="mx-auto max-w-md px-4 pb-24 pt-28 sm:px-6">
       <Card className="p-7 sm:p-8">
@@ -66,9 +72,9 @@ export function RegisterPage() {
           Create Your Account
         </h1>
         <p className="mt-1.5 text-sm text-slate-400">
-          Your profile is synchronized automatically by PostgreSQL. Organization and building
-          roles are assigned strictly through authorized invitations — never self-selected at
-          signup.
+          Your profile is synchronized automatically by PostgreSQL. After confirming your email,
+          sign in to register a new organization or accept an authorized invitation in your
+          Account Workspace.
         </p>
 
         {confirmationSent ? (
@@ -79,7 +85,8 @@ export function RegisterPage() {
             </div>
             <p className="text-xs leading-relaxed text-emerald-100/90">
               We sent a verification link to <strong>{email}</strong>. Once confirmed, sign in
-              to access your account workspace or accept an organization invitation.
+              to open your Account Workspace, register a new organization, or accept an
+              organization invitation.
             </p>
             <Link to="/login">
               <Button variant="outline" size="sm">

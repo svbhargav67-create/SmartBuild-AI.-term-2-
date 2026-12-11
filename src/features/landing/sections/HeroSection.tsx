@@ -6,10 +6,12 @@ import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { StatusIndicator } from '@/components/ui/StatusIndicator';
 import { ArchitecturalBuildingCanvas } from '@/features/landing/scene/ArchitecturalBuildingCanvas';
+import { useAuth } from '@/features/auth/AuthContext';
 import { env } from '@/config/env';
 
 export function HeroSection() {
   const heroProgressRef = useRef(0);
+  const { isAuthenticated } = useAuth();
 
   return (
     <section className="relative overflow-hidden pt-28 pb-20 lg:pt-32 lg:pb-24">
@@ -44,7 +46,7 @@ export function HeroSection() {
 
             {/* Primary CTAs */}
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <Link to="/register">
+              <Link to={isAuthenticated ? '/account' : '/register'}>
                 <Button size="lg" rightIcon={<ArrowRight className="h-4 w-4" />}>
                   Configure Your Organization
                 </Button>

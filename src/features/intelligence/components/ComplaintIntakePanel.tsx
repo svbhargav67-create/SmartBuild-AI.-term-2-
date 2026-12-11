@@ -8,6 +8,7 @@ import {
   AlertTriangle,
   Users,
   FileText,
+  Loader2,
 } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
@@ -16,6 +17,10 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { SUPPORTED_AI_LANGUAGES } from '@/types/ai';
 import type { AdaptiveContext, ComplaintAnalysis, InputModality } from '@/types/intelligence';
 import type { StoredComplaintItem } from '@/features/intelligence/state/intelligenceStore';
+import {
+  analyzeComplaintWithHostedAi,
+  type ComplaintAiAnalysisResult,
+} from '@/services/bms/complaintService';
 
 interface BrowserSpeechRecognition {
   lang: string;
@@ -68,7 +73,9 @@ export function ComplaintIntakePanel({
   const [isListening, setIsListening] = useState(false);
   const [voiceError, setVoiceError] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
+  const [analyzing, setAnalyzing] = useState(false);
   const [preview, setPreview] = useState<ComplaintAnalysis | null>(null);
+  const [hostedMeta, setHostedMeta] = useState<ComplaintAiAnalysisResult | null>(null);
   const recognitionRef = useRef<BrowserSpeechRecognition | null>(null);
 
   const speechSupported = Boolean(getSpeechRecognitionCtor());
@@ -117,20 +124,50 @@ export function ComplaintIntakePanel({
     }
   };
 
-  const handleAnalyze = (e: React.FormEvent) => {
+  const handleAnalyze = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError(null);
+    setHostedMeta(null);
 
     try {
       const complaintId = `CMP-${Date.now().toString(36).toUpperCase()}`;
-      const analysis = onAnalyzeDraft({
+      const localAnalysis = onAnalyzeDraft({
         complaintId,
         complaintText,
         inputModality: modality,
         area: area.trim() || undefined,
       });
-      setPreview(analysis);
+
+      setAnalyzing(true);
+      const hosted = await analyzeComplaintWithHostedAi({
+        title: complaintText.trim().slice(0, 80),
+        description: complaintText.trim(),
+        area: area.trim() || undefined,
+        buildingType: context.buildingType,
+        language: context.language,
+        organizationId: context.organizationId,
+        buildingId: context.buildingId,
+        buildingName: context.buildingName,
+      });
+      setAnalyzing(false);
+      setHostedMeta(hosted);
+
+      if (hosted.inferenceSource === 'adaption_model') {
+        setPreview({
+          ...localAnalysis,
+          category: hosted.category,
+          urgency: hosted.urgency,
+          summary: hosted.summary,
+          explanation: hosted.explanation,
+          recommendedAction: hosted.recommendedActions.join(' '),
+          inferenceSource: 'adaption_model',
+          modelIdentifier: hosted.modelIdentifier ?? undefined,
+        });
+      } else {
+        setPreview(localAnalysis);
+      }
     } catch (err) {
+      setAnalyzing(false);
       setFormError(err instanceof Error ? err.message : 'Unable to analyze complaint.');
     }
   };
@@ -144,6 +181,7 @@ export function ComplaintIntakePanel({
       analysis: preview,
     });
     setPreview(null);
+    setHostedMeta(null);
     setComplaintText('');
     setArea('');
     setModality('text');
@@ -165,7 +203,7 @@ export function ComplaintIntakePanel({
             <Badge tone="sky">{modality === 'voice' ? 'Voice Input' : 'Text Input'}</Badge>
           </div>
 
-          <form onSubmit={handleAnalyze} className="mt-5 space-y-4">
+          <form onSubmit={(e) => void handleAnalyze(e)} className="mt-5 space-y-4">
             <div>
               <label className="block text-xs font-medium text-slate-300">
                 Complaint Description *
@@ -208,8 +246,18 @@ export function ComplaintIntakePanel({
             ) : null}
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <Button type="submit" leftIcon={<Sparkles className="h-4 w-4" />}>
-                Analyze Complaint
+              <Button
+                type="submit"
+                disabled={analyzing}
+                leftIcon={
+                  analyzing ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <Sparkles className="h-4 w-4" />
+                  )
+                }
+              >
+                {analyzing ? 'Analyzing with AI...' : 'Analyze Complaint'}
               </Button>
               <Button
                 type="button"
@@ -239,10 +287,10 @@ export function ComplaintIntakePanel({
           <div className="flex items-center justify-between">
             <h3 className="text-base font-bold text-white">Analysis Preview & Confirmation</h3>
             {preview ? (
-              <Badge tone="amber">
+              <Badge tone={preview.inferenceSource === 'adaption_model' ? 'emerald' : 'amber'}>
                 {preview.inferenceSource === 'adaption_model'
-                  ? 'Adaption Model'
-                  : 'Local Rule Engine'}
+                  ? `Hosted AI (${preview.modelIdentifier ?? 'gemma-4-26b-a4b-it'})`
+                  : 'Local Rule Engine (Fallback)'}
               </Badge>
             ) : null}
           </div>
@@ -269,10 +317,29 @@ export function ComplaintIntakePanel({
                 >
                   Urgency: {preview.urgency.toUpperCase()}
                 </Badge>
+                {hostedMeta ? (
+                  <Badge tone={hostedMeta.escalationRequired ? 'amber' : 'neutral'}>
+                    Priority: {hostedMeta.priority}
+                    {hostedMeta.escalationRequired ? ' · Escalation Required' : ''}
+                  </Badge>
+                ) : null}
                 <Badge tone="emerald">
                   Confidence: {Math.round(preview.confidence * 100)}%
                 </Badge>
               </div>
+
+              {hostedMeta?.fallbackTriggered && hostedMeta.fallbackReason ? (
+                <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-[11px] text-amber-200">
+                  <strong>Local Fallback Active:</strong> {hostedMeta.fallbackReason}
+                </div>
+              ) : null}
+
+              {preview.summary ? (
+                <div className="rounded-xl border border-slate-800 bg-obsidian-950/70 p-3.5 text-xs leading-relaxed text-slate-200">
+                  <div className="font-semibold text-white">Summary</div>
+                  <p className="mt-1">{preview.summary}</p>
+                </div>
+              ) : null}
 
               <div className="rounded-xl border border-slate-800 bg-obsidian-950/70 p-3.5 text-xs leading-relaxed text-slate-300">
                 <div className="font-semibold text-white">Explanation</div>
