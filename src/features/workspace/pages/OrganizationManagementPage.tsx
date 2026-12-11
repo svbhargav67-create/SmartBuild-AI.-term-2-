@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Building2, DoorOpen, Users, MailPlus, Loader2, CheckCircle2, Ban } from 'lucide-react';
 import { WorkspaceLayout, type WorkspaceContextData } from '@/features/workspace/WorkspaceLayout';
 import { useAuth } from '@/features/auth/AuthContext';
@@ -59,6 +59,11 @@ function OrgManagementContent({ ctx }: { ctx: WorkspaceContextData }) {
   const [bldCapacity, setBldCapacity] = useState(20);
   const [bldAddress, setBldAddress] = useState('');
   const [bldCurrency, setBldCurrency] = useState('INR');
+  const [creatingBuilding, setCreatingBuilding] = useState(false);
+  const [buildingNotice, setBuildingNotice] = useState<{ tone: 'ok' | 'err'; text: string } | null>(
+    null
+  );
+  const creatingBuildingRef = useRef(false);
 
   // New unit form
   const [unitCode, setUnitCode] = useState('');
@@ -111,6 +116,10 @@ function OrgManagementContent({ ctx }: { ctx: WorkspaceContextData }) {
   };
 
   useEffect(() => {
+    setBuildingNotice(null);
+  }, [organizationId]);
+
+  useEffect(() => {
     void loadAll();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [organizationId, buildingId]);
@@ -135,26 +144,45 @@ function OrgManagementContent({ ctx }: { ctx: WorkspaceContextData }) {
 
   const handleCreateBuilding = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!organizationId) return;
+    if (!organizationId || !capabilities.canManageOrganization) return;
+    if (creatingBuildingRef.current) return;
+
+    creatingBuildingRef.current = true;
+    setCreatingBuilding(true);
     setNotice(null);
-    const res = await createBuilding({
-      organizationId,
-      name: bldName,
-      buildingType: bldType,
-      floorsCount: bldFloors,
-      unitsCount: bldUnitsCount,
-      totalCapacity: bldCapacity,
-      address: bldAddress,
-      currencyCode: bldCurrency,
-    });
-    if (!res.ok) {
-      setNotice({ tone: 'err', text: res.error ?? 'Failed to create building.' });
-      return;
+    setBuildingNotice(null);
+
+    try {
+      const res = await createBuilding({
+        organizationId,
+        name: bldName,
+        buildingType: bldType,
+        floorsCount: bldFloors,
+        unitsCount: bldUnitsCount,
+        totalCapacity: bldCapacity,
+        address: bldAddress,
+        currencyCode: bldCurrency,
+      });
+      if (!res.ok) {
+        const errorText = res.error ?? 'Failed to create building.';
+        setBuildingNotice({ tone: 'err', text: errorText });
+        setNotice({ tone: 'err', text: errorText });
+        return;
+      }
+      setBldName('');
+      setBldAddress('');
+      const okText = `Building "${res.data?.name}" created.`;
+      setBuildingNotice({ tone: 'ok', text: okText });
+      setNotice({ tone: 'ok', text: okText });
+      await reloadBuildings();
+    } catch (err) {
+      const errorText = err instanceof Error ? err.message : 'Failed to create building.';
+      setBuildingNotice({ tone: 'err', text: errorText });
+      setNotice({ tone: 'err', text: errorText });
+    } finally {
+      creatingBuildingRef.current = false;
+      setCreatingBuilding(false);
     }
-    setBldName('');
-    setBldAddress('');
-    setNotice({ tone: 'ok', text: `Building "${res.data?.name}" created.` });
-    await reloadBuildings();
   };
 
   const handleCreateUnit = async (e: React.FormEvent) => {
@@ -400,8 +428,28 @@ function OrgManagementContent({ ctx }: { ctx: WorkspaceContextData }) {
                 />
               </div>
             </div>
-            <Button type="submit" size="sm" disabled={!capabilities.canManageOrganization}>
-              Create Building
+            {buildingNotice ? (
+              <div
+                role="status"
+                aria-live="polite"
+                className={`rounded-xl border px-3.5 py-2.5 text-xs ${
+                  buildingNotice.tone === 'ok'
+                    ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-200'
+                    : 'border-rose-500/30 bg-rose-500/10 text-rose-200'
+                }`}
+              >
+                {buildingNotice.text}
+              </div>
+            ) : null}
+            <Button
+              type="submit"
+              size="sm"
+              disabled={!capabilities.canManageOrganization || creatingBuilding}
+              leftIcon={
+                creatingBuilding ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : undefined
+              }
+            >
+              {creatingBuilding ? 'Creating Building...' : 'Create Building'}
             </Button>
           </form>
         </Card>
