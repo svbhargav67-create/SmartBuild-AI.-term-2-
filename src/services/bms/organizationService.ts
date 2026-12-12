@@ -275,14 +275,28 @@ export interface CreateBuildingInput {
   contactPhone?: string;
 }
 
+export const BUILDINGS_ACTIVE_NAME_UNIQUE_INDEX = 'idx_buildings_org_active_name_unique';
+
+function isDuplicateActiveBuildingNameError(
+  error:
+    | { code?: string; message?: string; details?: string | null; hint?: string | null }
+    | null
+    | undefined
+): boolean {
+  if (!error || error.code !== '23505') return false;
+  const combined = `${error.message ?? ''} ${error.details ?? ''} ${error.hint ?? ''}`;
+  return combined.includes(BUILDINGS_ACTIVE_NAME_UNIQUE_INDEX);
+}
+
 export async function createBuilding(
   input: CreateBuildingInput,
   clientOverride?: SupabaseClient | null
 ): Promise<ServiceResult<BuildingDetail>> {
+  const trimmedName = input.name.trim();
   if (!isValidUuid(input.organizationId)) {
     return { ok: false, error: 'Valid organization ID is required.' };
   }
-  if (input.name.trim().length < 2) {
+  if (trimmedName.length < 2) {
     return { ok: false, error: 'Building name must be at least 2 characters.' };
   }
   if (!VALID_BUILDING_TYPES.includes(input.buildingType)) {
@@ -308,7 +322,7 @@ export async function createBuilding(
     .from('buildings')
     .insert({
       organization_id: input.organizationId,
-      name: input.name.trim(),
+      name: trimmedName,
       building_type: input.buildingType,
       floors_count: Math.floor(input.floorsCount),
       units_count: Math.floor(input.unitsCount),
@@ -324,6 +338,13 @@ export async function createBuilding(
     .single();
 
   if (error || !data) {
+    if (isDuplicateActiveBuildingNameError(error)) {
+      return {
+        ok: false,
+        code: '23505',
+        error: `An active building named '${trimmedName}' already exists in this organization.`,
+      };
+    }
     const formatted = formatSupabaseError(error, 'Failed to create building.');
     return { ok: false, error: formatted.message, code: formatted.code };
   }

@@ -347,4 +347,90 @@ describe('OrganizationManagementPage — real component duplicate-submission pro
 
     expect(submitButton.disabled).toBe(false);
   });
+
+  it('displays duplicate-name 23505 error in role="status", unlocks the form, and allows submitting a distinct building name', async () => {
+    const duplicateDeferred = createDeferred<ServiceResult<BuildingDetail>>();
+    createBuildingMock.mockReturnValueOnce(duplicateDeferred.promise);
+
+    render(
+      <MemoryRouter initialEntries={['/workspace/organization']}>
+        <OrganizationManagementPage />
+      </MemoryRouter>
+    );
+
+    const submitButton = (await screen.findByRole('button', {
+      name: 'Create Building',
+    })) as HTMLButtonElement;
+    const form = submitButton.closest('form') as HTMLFormElement;
+
+    fillBuildingForm(form, {
+      name: 'SmartBuild Tower 1',
+      buildingType: 'student_residence',
+      floors: 5,
+      units: 50,
+      capacity: 20,
+      address: 'Bengaluru, Karnataka, India',
+    });
+
+    fireEvent.click(submitButton);
+    expect(createBuildingMock).toHaveBeenCalledTimes(1);
+
+    await waitFor(() => {
+      expect(submitButton.disabled).toBe(true);
+      expect(submitButton.textContent).toContain('Creating Building...');
+    });
+
+    // Resolve with PostgreSQL 23505 mapped service error
+    const duplicateMsg =
+      "An active building named 'SmartBuild Tower 1' already exists in this organization.";
+    duplicateDeferred.resolve({
+      ok: false,
+      code: '23505',
+      error: duplicateMsg,
+    });
+
+    // Exact duplicate-name error appears in role="status" and form unlocks cleanly
+    await waitFor(() => {
+      expect(submitButton.disabled).toBe(false);
+      expect(submitButton.textContent).toContain('Create Building');
+      expect(within(form).getByRole('status').textContent).toBe(duplicateMsg);
+    });
+
+    // Update name to a distinct building name and submit again on the unlocked form
+    const distinctBuilding = makeBuilding(
+      BLD_2_ID,
+      'SmartBuild Tower 3',
+      'Bengaluru, Karnataka, India'
+    );
+    createBuildingMock.mockImplementationOnce(async () => {
+      mockedBuildings = [distinctBuilding];
+      return { ok: true, data: distinctBuilding };
+    });
+
+    fillBuildingForm(form, {
+      name: 'SmartBuild Tower 3',
+      address: 'Bengaluru, Karnataka, India',
+    });
+    fireEvent.click(submitButton);
+
+    await waitFor(() => {
+      expect(createBuildingMock).toHaveBeenCalledTimes(2);
+      expect(within(form).getByRole('status').textContent).toContain(
+        'Building "SmartBuild Tower 3" created.'
+      );
+      expect(screen.getByText('Authorized Buildings (1)')).toBeTruthy();
+    });
+
+    expect(createBuildingMock).toHaveBeenNthCalledWith(2, {
+      organizationId: ORG_ID,
+      name: 'SmartBuild Tower 3',
+      buildingType: 'student_residence',
+      floorsCount: 5,
+      unitsCount: 50,
+      totalCapacity: 20,
+      address: 'Bengaluru, Karnataka, India',
+      currencyCode: 'INR',
+    });
+    expect(submitButton.disabled).toBe(false);
+  });
 });

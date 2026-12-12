@@ -718,3 +718,101 @@ test('D5 Regression: AccountWorkspacePage loads authorized buildings via RLS lis
   assert.equal(ownerBuildings.ok, true);
   assert.equal(ownerBuildings.data?.items.length, 2);
 });
+
+test('DB Duplicate Building Protection: migration creates partial unique index for active building names only', () => {
+  const migrationPath = path.resolve(
+    'supabase/migrations/202612110001_buildings_unique_active_name.sql'
+  );
+  const sql = fs.readFileSync(migrationPath, 'utf8');
+  const executableSql = sql
+    .split(/\r?\n/)
+    .filter((line) => !line.trim().startsWith('--'))
+    .join('\n');
+
+  assert.match(executableSql, /\bBEGIN\s*;/i);
+  assert.match(executableSql, /\bCOMMIT\s*;/i);
+  assert.match(
+    executableSql,
+    /CREATE\s+UNIQUE\s+INDEX\s+IF\s+NOT\s+EXISTS\s+idx_buildings_org_active_name_unique\s+ON\s+public\.buildings\s*\(\s*organization_id\s*,\s*lower\(\s*btrim\(\s*name\s*\)\s*\)\s*\)\s+WHERE\s+is_active\s+IS\s+TRUE\s*;/i
+  );
+
+  // Must NOT alter RLS policies, grants, triggers, tables, or existing data
+  assert.doesNotMatch(
+    executableSql,
+    /\b(ALTER\s+TABLE|DROP\s+TABLE|CREATE\s+POLICY|ALTER\s+POLICY|DROP\s+POLICY|GRANT\b|REVOKE\b|CREATE\s+TRIGGER|DELETE\s+FROM|UPDATE\s+public\.|TRUNCATE\b)\b/i
+  );
+});
+
+test('DB Duplicate Building Protection: createBuilding maps specific 23505 index error and preserves unrelated 23505 handling', async () => {
+  const makeErrorClient = (errorObj: { code: string; message: string; details?: string }) =>
+    ({
+      from(table: string) {
+        assert.equal(table, 'buildings');
+        return {
+          insert() {
+            return {
+              select() {
+                return {
+                  single: async () => ({ data: null, error: errorObj }),
+                };
+              },
+            };
+          },
+        };
+      },
+    }) as unknown as SupabaseClient;
+
+  // 1. Specific 23505 for idx_buildings_org_active_name_unique -> friendly duplicate building error + code 23505
+  const dupActiveClient = makeErrorClient({
+    code: '23505',
+    message:
+      'duplicate key value violates unique constraint "idx_buildings_org_active_name_unique"',
+    details: 'Key (organization_id, lower(btrim(name)))=(org, smartbuild tower 1) already exists.',
+  });
+
+  const dupRes = await createBuilding(
+    {
+      organizationId: ORG_A,
+      name: '  SmartBuild Tower 1  ',
+      buildingType: 'student_residence',
+      floorsCount: 5,
+      unitsCount: 50,
+      totalCapacity: 20,
+      address: 'Bengaluru, Karnataka, India',
+      currencyCode: 'INR',
+    },
+    dupActiveClient
+  );
+
+  assert.equal(dupRes.ok, false);
+  assert.equal(dupRes.code, '23505');
+  assert.equal(
+    dupRes.error,
+    "An active building named 'SmartBuild Tower 1' already exists in this organization."
+  );
+
+  // 2. Unrelated 23505 constraint (e.g., primary key) -> must NOT become duplicate-building-name message
+  const unrelatedDupClient = makeErrorClient({
+    code: '23505',
+    message: 'duplicate key value violates unique constraint "buildings_pkey"',
+  });
+
+  const unrelatedRes = await createBuilding(
+    {
+      organizationId: ORG_A,
+      name: 'SmartBuild Tower 2',
+      buildingType: 'apartment',
+      floorsCount: 4,
+      unitsCount: 20,
+      totalCapacity: 60,
+      address: 'Bengaluru, Karnataka, India',
+      currencyCode: 'INR',
+    },
+    unrelatedDupClient
+  );
+
+  assert.equal(unrelatedRes.ok, false);
+  assert.equal(unrelatedRes.code, '23505');
+  assert.equal(unrelatedRes.error, 'A record with this unique identifier already exists.');
+  assert.doesNotMatch(unrelatedRes.error ?? '', /An active building named/i);
+});
