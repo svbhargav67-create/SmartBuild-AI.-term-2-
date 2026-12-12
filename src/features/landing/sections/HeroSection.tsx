@@ -8,10 +8,12 @@ import { StatusIndicator } from '@/components/ui/StatusIndicator';
 import { ArchitecturalBuildingCanvas } from '@/features/landing/scene/ArchitecturalBuildingCanvas';
 import { useAuth } from '@/features/auth/AuthContext';
 import { env } from '@/config/env';
+import { resolveAiProxyStatus } from '@/config/aiProxyStatus';
 
 export function HeroSection() {
   const heroProgressRef = useRef(0);
   const { isAuthenticated } = useAuth();
+  const aiProxyStatus = resolveAiProxyStatus();
 
   return (
     <section className="relative overflow-hidden pt-28 pb-20 lg:pt-32 lg:pb-24">
@@ -90,7 +92,13 @@ export function HeroSection() {
             {/* Transparent environment status */}
             <div className="mt-6 flex flex-wrap items-center gap-2">
               <StatusIndicator label="Supabase" connected={env.isSupabaseConfigured} />
-              <StatusIndicator label="AI Proxy" connected={env.isAiProxyConfigured} />
+              <StatusIndicator
+                label="AI Proxy"
+                connected={aiProxyStatus.configured}
+                statusText={aiProxyStatus.statusText}
+                tone={aiProxyStatus.tone}
+                title={aiProxyStatus.detail}
+              />
             </div>
           </motion.div>
 

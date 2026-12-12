@@ -5,6 +5,14 @@ import { analyzeComplaintLocally } from '../../features/intelligence/engine/comp
 import { adaptionClient } from '../adaption/adaptionClient.ts';
 import { env } from '../../config/env.ts';
 import {
+  ADAPTION_EDGE_FUNCTION_NAME,
+  resolveAiProxyStatus,
+  type AiProxyConnectivityState,
+  type AiProxyStatusInfo,
+  type AiProxyStatusMode,
+  type AiProxyStatusOptions,
+} from '../../config/aiProxyStatus.ts';
+import {
   formatSupabaseError,
   generateComplaintCode,
   isValidUuid,
@@ -156,7 +164,14 @@ const URGENCY_TO_PRIORITY_TIER: Record<ComplaintPriorityDb, AiPriorityTier> = {
   emergency: 'CRITICAL',
 };
 
-export const ADAPTION_EDGE_FUNCTION_NAME = 'adaption-complaint-analyze';
+export {
+  ADAPTION_EDGE_FUNCTION_NAME,
+  resolveAiProxyStatus,
+  type AiProxyConnectivityState,
+  type AiProxyStatusInfo,
+  type AiProxyStatusMode,
+  type AiProxyStatusOptions,
+};
 
 const VALID_AI_CATEGORIES: readonly ComplaintCategoryDb[] = [
   'plumbing',

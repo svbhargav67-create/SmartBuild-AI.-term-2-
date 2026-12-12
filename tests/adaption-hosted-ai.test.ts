@@ -30,6 +30,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import {
   ADAPTION_EDGE_FUNCTION_NAME,
   analyzeComplaintWithHostedAi,
+  resolveAiProxyStatus,
 } from '../src/services/bms/complaintService.ts';
 import { detectComplaintLanguage } from '../src/features/intelligence/engine/multilingual.ts';
 import type { SupportedLanguageCode } from '../src/types/ai.ts';
@@ -1282,4 +1283,70 @@ test('AI-19: Mixed-script dominance and declared-language preservation are 100% 
   // Honest fallback notice on Latin-script declared non-English text
   const knFrontend = detectComplaintLanguage('nanna room alli neeru leak aguttide', 'kn');
   assert.match(knFrontend.fallbackNotice, /No automatic romanized-language detector/i);
+});
+
+test('AI-20: resolveAiProxyStatus honestly reflects Supabase Edge Function architecture without falsifying live connectivity', () => {
+  // 1. Production configuration: Supabase configured, VITE_ADAPTION_PROXY_URL unset
+  const prod = resolveAiProxyStatus({
+    isSupabaseConfigured: true,
+    adaptionProxyUrl: null,
+  });
+  assert.equal(prod.configured, true);
+  assert.equal(prod.mode, 'supabase_edge_function');
+  assert.equal(prod.statusText, 'Supabase Edge Function');
+  assert.equal(prod.tone, 'sky');
+  assert.notEqual(prod.statusText, 'Not Configured');
+  assert.notEqual(prod.statusText, 'Connected');
+  assert.match(prod.detail, new RegExp(ADAPTION_EDGE_FUNCTION_NAME));
+
+  // 2. Explicit custom / local proxy configured (VITE_ADAPTION_PROXY_URL set)
+  const custom = resolveAiProxyStatus({
+    isSupabaseConfigured: true,
+    adaptionProxyUrl: 'http://127.0.0.1:8787/api/complaints/analyze',
+  });
+  assert.equal(custom.configured, true);
+  assert.equal(custom.mode, 'custom_proxy');
+  assert.equal(custom.statusText, 'Custom Proxy');
+  assert.equal(custom.tone, 'sky');
+  assert.notEqual(custom.statusText, 'Connected');
+
+  // 3. Neither Supabase nor custom proxy configured
+  const missing = resolveAiProxyStatus({
+    isSupabaseConfigured: false,
+    adaptionProxyUrl: null,
+  });
+  assert.equal(missing.configured, false);
+  assert.equal(missing.mode, 'not_configured');
+  assert.equal(missing.statusText, 'Not Configured');
+  assert.equal(missing.tone, 'neutral');
+
+  // 4. Verified live connectivity (only when actual check succeeded on a configured route)
+  const verified = resolveAiProxyStatus({
+    isSupabaseConfigured: true,
+    adaptionProxyUrl: null,
+    connectivityCheck: 'connected',
+  });
+  assert.equal(verified.configured, true);
+  assert.equal(verified.mode, 'supabase_edge_function');
+  assert.equal(verified.statusText, 'Connected');
+  assert.equal(verified.tone, 'emerald');
+
+  // 5. Verified flag cannot claim 'Connected' if no backend route is configured
+  const unconfiguredConnected = resolveAiProxyStatus({
+    isSupabaseConfigured: false,
+    adaptionProxyUrl: null,
+    connectivityCheck: 'connected',
+  });
+  assert.equal(unconfiguredConnected.configured, false);
+  assert.equal(unconfiguredConnected.statusText, 'Not Configured');
+
+  // 6. Real connectivity check failed -> Unavailable
+  const unavailable = resolveAiProxyStatus({
+    isSupabaseConfigured: true,
+    adaptionProxyUrl: null,
+    connectivityCheck: 'unavailable',
+  });
+  assert.equal(unavailable.mode, 'unavailable');
+  assert.equal(unavailable.statusText, 'Unavailable');
+  assert.equal(unavailable.tone, 'amber');
 });

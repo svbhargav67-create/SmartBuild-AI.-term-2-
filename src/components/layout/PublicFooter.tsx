@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom';
 import { Building2 } from 'lucide-react';
 import { env } from '@/config/env';
+import { resolveAiProxyStatus } from '@/config/aiProxyStatus';
 import { StatusIndicator } from '@/components/ui/StatusIndicator';
 import { useAuth } from '@/features/auth/AuthContext';
 
 export function PublicFooter() {
   const { isAuthenticated } = useAuth();
+  const aiProxyStatus = resolveAiProxyStatus();
   return (
     <footer className="border-t border-slate-800/80 bg-obsidian-950">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
@@ -26,7 +28,13 @@ export function PublicFooter() {
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
               <StatusIndicator label="Supabase Backend" connected={env.isSupabaseConfigured} />
-              <StatusIndicator label="AI Proxy" connected={env.isAiProxyConfigured} />
+              <StatusIndicator
+                label="AI Proxy"
+                connected={aiProxyStatus.configured}
+                statusText={aiProxyStatus.statusText}
+                tone={aiProxyStatus.tone}
+                title={aiProxyStatus.detail}
+              />
             </div>
           </div>
 
