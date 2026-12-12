@@ -23,6 +23,7 @@ import {
   verifyResolutionFeedbackRpc,
   type ComplaintAiAnalysisResult,
 } from '@/services/bms/complaintService';
+import { detectComplaintLanguage } from '@/features/intelligence/engine/multilingual';
 import {
   COMPLAINT_CATEGORY_LABELS,
   COMPLAINT_STATUS_LABELS,
@@ -91,12 +92,16 @@ function ComplaintsContent({ ctx }: { ctx: WorkspaceContextData }) {
   const handleRunAiAnalysis = async () => {
     if (title.trim().length < 3 && description.trim().length < 3) return;
     setAnalyzingAi(true);
+    const detectedLang = detectComplaintLanguage(
+      `${title} ${description}`,
+      profile?.preferredLanguage ?? 'en'
+    ).detectedLanguage;
     const result = await analyzeComplaintWithHostedAi({
       title,
       description,
       area,
       buildingType: activeBuilding?.buildingType ?? 'apartment',
-      language: profile?.preferredLanguage ?? 'en',
+      language: detectedLang,
       organizationId: organizationId ?? undefined,
       buildingId: buildingId ?? undefined,
       buildingName: activeBuilding?.name,
@@ -109,12 +114,16 @@ function ComplaintsContent({ ctx }: { ctx: WorkspaceContextData }) {
 
   const handleAnalyzeExistingComplaint = async (c: ComplaintRecord) => {
     setAnalyzingCardId(c.id);
+    const detectedLang = detectComplaintLanguage(
+      `${c.title} ${c.description}`,
+      c.language
+    ).detectedLanguage;
     const result = await analyzeComplaintWithHostedAi({
       title: c.title,
       description: c.description,
       area: c.area ?? undefined,
       buildingType: activeBuilding?.buildingType ?? 'apartment',
-      language: c.language,
+      language: detectedLang,
       organizationId: c.organizationId,
       buildingId: c.buildingId,
       buildingName: activeBuilding?.name,
@@ -132,6 +141,11 @@ function ComplaintsContent({ ctx }: { ctx: WorkspaceContextData }) {
     setSubmitting(true);
     setNotice(null);
 
+    const detectedLang = detectComplaintLanguage(
+      `${title} ${description}`,
+      profile?.preferredLanguage ?? 'en'
+    ).detectedLanguage;
+
     const activeAi =
       aiAnalysis ??
       (await analyzeComplaintWithHostedAi({
@@ -139,7 +153,7 @@ function ComplaintsContent({ ctx }: { ctx: WorkspaceContextData }) {
         description,
         area,
         buildingType: activeBuilding?.buildingType ?? 'apartment',
-        language: profile?.preferredLanguage ?? 'en',
+        language: detectedLang,
         organizationId,
         buildingId,
         buildingName: activeBuilding?.name,
@@ -149,7 +163,7 @@ function ComplaintsContent({ ctx }: { ctx: WorkspaceContextData }) {
       organizationId,
       buildingId,
       submittedByUserId: user.id,
-      language: profile?.preferredLanguage ?? 'en',
+      language: detectedLang,
       title,
       description,
       area,
@@ -395,11 +409,13 @@ function ComplaintsContent({ ctx }: { ctx: WorkspaceContextData }) {
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <strong className="text-white">{aiAnalysis.inferenceLabel}</strong>
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap items-center gap-2">
                   <Badge tone="sky">Category: {COMPLAINT_CATEGORY_LABELS[aiAnalysis.category]}</Badge>
+                  <span className="sr-only"> · </span>
                   <Badge tone={aiAnalysis.priority === 'CRITICAL' || aiAnalysis.priority === 'HIGH' ? 'amber' : 'emerald'}>
                     Priority: {aiAnalysis.priority} ({aiAnalysis.urgency})
                   </Badge>
+                  <span className="sr-only"> · </span>
                   <Badge tone={aiAnalysis.escalationRequired ? 'amber' : 'neutral'}>
                     {aiAnalysis.escalationRequired ? 'Escalation Required' : 'Standard Handling'}
                   </Badge>
@@ -530,16 +546,28 @@ function ComplaintsContent({ ctx }: { ctx: WorkspaceContextData }) {
                       >
                         {complaintAiMap[c.id].inferenceLabel}
                       </Badge>
-                      <div className="flex flex-wrap gap-1.5">
+                      <div className="flex flex-wrap items-center gap-2">
                         <Badge tone="sky">Priority: {complaintAiMap[c.id].priority}</Badge>
                         {complaintAiMap[c.id].escalationRequired ? (
-                          <Badge tone="amber">Escalation Required</Badge>
+                          <>
+                            <span className="sr-only"> · </span>
+                            <Badge tone="amber">Escalation Required</Badge>
+                          </>
                         ) : null}
                       </div>
                     </div>
                     <p className="mt-1.5 text-slate-200">
                       <strong>Summary:</strong> {complaintAiMap[c.id].summary}
                     </p>
+                    {complaintAiMap[c.id].explanation ? (
+                      <p className="mt-1 text-slate-300">{complaintAiMap[c.id].explanation}</p>
+                    ) : null}
+                    {complaintAiMap[c.id].escalationRequired &&
+                    complaintAiMap[c.id].escalationReason ? (
+                      <p className="mt-1 text-amber-200">
+                        <strong>Escalation:</strong> {complaintAiMap[c.id].escalationReason}
+                      </p>
+                    ) : null}
                     <ul className="mt-1 list-disc space-y-0.5 pl-4 text-slate-400">
                       {complaintAiMap[c.id].recommendedActions.map((act, idx) => (
                         <li key={idx}>{act}</li>

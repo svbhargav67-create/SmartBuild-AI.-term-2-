@@ -12,7 +12,9 @@ import {
   MAX_BODY_BYTES,
   MAX_TITLE_LENGTH,
   analyzeWithAdaptionApi,
+  buildAdaptionPrompt,
   createProxyServer,
+  detectComplaintLanguageFromText,
   extractResponsesApiText,
   parseAndValidateAiClassification,
   scrubPiiText,
@@ -20,13 +22,17 @@ import {
 } from '../server/adaption-proxy.mjs';
 import {
   PRODUCTION_ALLOWED_ORIGIN,
+  buildEdgeComplaintPrompt,
   createEdgeHandler,
+  detectEdgeComplaintLanguage,
 } from '../supabase/functions/adaption-complaint-analyze/index.ts';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import {
   ADAPTION_EDGE_FUNCTION_NAME,
   analyzeComplaintWithHostedAi,
 } from '../src/services/bms/complaintService.ts';
+import { detectComplaintLanguage } from '../src/features/intelligence/engine/multilingual.ts';
+import type { SupportedLanguageCode } from '../src/types/ai.ts';
 
 test('AI-1: PII scrubber removes email, phone, and flat/unit numbers before external AI call', () => {
   const res = scrubPiiText(
@@ -952,4 +958,328 @@ test('AI-16: Local dev proxy enforces CORS allowlist, auth/AI timeouts, 16KB bod
       (err as { statusCode?: number; code?: string }).statusCode === 504 &&
       (err as { code?: string }).code === 'AI_TIMEOUT'
   );
+});
+
+test('AI-17: All five supported languages detect accurately from title/description and generate strict same-language prompts', () => {
+  const cases = [
+    {
+      expectedCode: 'en',
+      expectedName: 'English',
+      expectedNative: 'English',
+      title: 'Water pipe leaking',
+      description: 'Main corridor pipe is leaking water on the second floor.',
+      declaredLanguage: 'en',
+    },
+    {
+      expectedCode: 'kn',
+      expectedName: 'Kannada',
+      expectedNative: 'ಕನ್ನಡ',
+      title: 'ಲಿಫ್ಟ್ ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ',
+      description: 'ಎರಡನೇ ಮಹಡಿಯಲ್ಲಿ ಲಿಫ್ಟ್ ಬಾಗಿಲು ಮುಚ್ಚುತ್ತಿಲ್ಲ ಮತ್ತು ಸಿಲುಕಿಕೊಂಡಿದೆ.',
+      declaredLanguage: 'en', // Even when profile defaults to English, Kannada text must win
+    },
+    {
+      expectedCode: 'hi',
+      expectedName: 'Hindi',
+      expectedNative: 'हिन्दी',
+      title: 'पानी की पाइप लीक हो रही है',
+      description: 'दूसरी मंजिल के गलियारे में पानी भर रहा है।',
+      declaredLanguage: 'en',
+    },
+    {
+      expectedCode: 'ta',
+      expectedName: 'Tamil',
+      expectedNative: 'தமிழ்',
+      title: 'மின்சாரம் தடைபட்டுள்ளது',
+      description: 'மூன்றாவது தளத்தில் மின் இணைப்பு பழுதடைந்துள்ளது.',
+      declaredLanguage: 'en',
+    },
+    {
+      expectedCode: 'te',
+      expectedName: 'Telugu',
+      expectedNative: 'తెలుగు',
+      title: 'నీటి పైపు లీక్ అవుతోంది',
+      description: 'మొదటి అంతస్తులో నీటి పైపు నుండి నీరు కారుతోంది.',
+      declaredLanguage: 'en',
+    },
+  ] as const;
+
+  for (const c of cases) {
+    // 1. Both Edge Function and local proxy detect the exact language from title + description
+    assert.equal(
+      detectEdgeComplaintLanguage(c.title, c.description, c.declaredLanguage),
+      c.expectedCode
+    );
+    assert.equal(
+      detectComplaintLanguageFromText(c.title, c.description, c.declaredLanguage),
+      c.expectedCode
+    );
+
+    // 2. Edge Function prompt enforces strict same-language output and keeps JSON schema enums
+    const edgeBuilt = buildEdgeComplaintPrompt({
+      title: c.title,
+      description: c.description,
+      buildingType: 'apartment',
+      language: c.declaredLanguage,
+    });
+    assert.equal(edgeBuilt.detectedLanguage, c.expectedCode);
+    assert.match(edgeBuilt.prompt, /STRICT LANGUAGE PRESERVATION REQUIREMENT/);
+    assert.ok(edgeBuilt.prompt.includes(`${c.expectedName} (${c.expectedNative}`));
+    assert.match(edgeBuilt.prompt, /Do NOT translate the analysis into English/);
+    assert.doesNotMatch(edgeBuilt.prompt, /in clear English/i);
+    assert.match(edgeBuilt.prompt, /"category": "plumbing" \| "electrical"/);
+    assert.match(edgeBuilt.prompt, /"priority": "LOW" \| "MEDIUM" \| "HIGH" \| "CRITICAL"/);
+
+    // 3. Local proxy prompt enforces identical same-language instructions
+    const proxyPrompt = buildAdaptionPrompt({
+      title: c.title,
+      description: c.description,
+      buildingType: 'apartment',
+      language: c.declaredLanguage,
+    });
+    assert.match(proxyPrompt, /STRICT LANGUAGE PRESERVATION REQUIREMENT/);
+    assert.ok(proxyPrompt.includes(`${c.expectedName} (${c.expectedNative}`));
+    assert.match(proxyPrompt, /Do NOT translate the analysis into English/);
+    assert.doesNotMatch(proxyPrompt, /in clear English/i);
+    assert.match(proxyPrompt, /"category": "plumbing" \| "electrical"/);
+  }
+});
+
+test('AI-18: Edge Function sends Kannada language-preservation prompt to Gemma and preserves JSON schema and Kannada response', async () => {
+  let capturedPrompt = '';
+  let capturedModel = '';
+
+  const kannadaSummary = 'ಎರಡನೇ ಮಹಡಿಯಲ್ಲಿ ಲಿಫ್ಟ್ ಬಾಗಿಲು ಸಿಲುಕಿಕೊಂಡಿದೆ, ತುರ್ತು ತಪಾಸಣೆ ಅಗತ್ಯವಿದೆ.';
+  const kannadaActions = [
+    'ಲಿಫ್ಟ್ ಸೇವೆಯನ್ನು ತಕ್ಷಣ ನಿಲ್ಲಿಸಿ ಸುರಕ್ಷತಾ ಸೂಚನೆ ಹಾಕಿ.',
+    'ಅಧಿಕೃತ ಲಿಫ್ಟ್ ತಂತ್ರಜ್ಞರನ್ನು ತಕ್ಷಣ ಕರೆಸಿ.',
+  ];
+  const kannadaEscalation = 'ಪ್ರಯಾಣಿಕರ ಸುರಕ್ಷತೆಗೆ ಅಪಾಯವಿರುವುದರಿಂದ ಕಟ್ಟಡ ವ್ಯವಸ್ಥಾಪಕರ ತುರ್ತು ಗಮನ ಅಗತ್ಯ.';
+  const kannadaExplanation = 'ಲಿಫ್ಟ್ ಬಾಗಿಲು ದೋಷವು ಹೆಚ್ಚಿನ ಸುರಕ್ಷತಾ ಅಪಾಯವನ್ನು ಉಂಟುಮಾಡುತ್ತದೆ.';
+
+  const mockFetch = (async (url: string, init?: RequestInit) => {
+    if (String(url).endsWith('/auth/v1/user')) {
+      return new Response(JSON.stringify({ id: 'user-kn-1' }), { status: 200 });
+    }
+    const payload = JSON.parse(String(init?.body ?? '{}')) as { model?: string; input?: string };
+    capturedModel = String(payload.model ?? '');
+    capturedPrompt = String(payload.input ?? '');
+    return new Response(
+      JSON.stringify({
+        output_text: JSON.stringify({
+          category: 'lift_elevator',
+          priority: 'HIGH',
+          urgency: 'high',
+          summary: kannadaSummary,
+          recommendedActions: kannadaActions,
+          escalationRequired: true,
+          escalationReason: kannadaEscalation,
+          explanation: kannadaExplanation,
+        }),
+      }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } }
+    );
+  }) as unknown as typeof fetch;
+
+  const handler = createEdgeHandler({
+    envGet: createEdgeTestEnv(),
+    fetchImpl: mockFetch,
+  });
+
+  const resp = await handler(
+    new Request('https://djtbdkajjeamtgmznmcg.supabase.co/functions/v1/adaption-complaint-analyze', {
+      method: 'POST',
+      headers: {
+        Origin: PRODUCTION_ALLOWED_ORIGIN,
+        Authorization: 'Bearer valid-supabase-jwt-token-123456',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        title: 'ಲಿಫ್ಟ್ ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ',
+        description: 'ಎರಡನೇ ಮಹಡಿಯಲ್ಲಿ ಲಿಫ್ಟ್ ಬಾಗಿಲು ಮುಚ್ಚುತ್ತಿಲ್ಲ',
+        buildingType: 'apartment',
+        language: 'en',
+      }),
+    })
+  );
+
+  assert.equal(resp.status, 200);
+  assert.equal(capturedModel, 'gemma-4-26b-a4b-it');
+  assert.ok(capturedPrompt.includes('Kannada (ಕನ್ನಡ'));
+  assert.match(capturedPrompt, /Detected Complaint Language: Kannada \(kn\)/);
+
+  const json = (await resp.json()) as { ok: boolean; data: Record<string, unknown> };
+  assert.equal(json.ok, true);
+  assert.equal(json.data.category, 'lift_elevator');
+  assert.equal(json.data.priority, 'HIGH');
+  assert.equal(json.data.urgency, 'high');
+  assert.equal(json.data.escalationRequired, true);
+  assert.equal(json.data.summary, kannadaSummary);
+  assert.deepEqual(json.data.recommendedActions, kannadaActions);
+  assert.equal(json.data.escalationReason, kannadaEscalation);
+  assert.equal(json.data.explanation, kannadaExplanation);
+  assert.equal(json.data.inferenceSource, 'adaption_model');
+  assert.equal(json.data.modelIdentifier, 'gemma-4-26b-a4b-it');
+
+  // Verify localized Kannada fallback defaults when optional model fields are omitted
+  const localizedFallback = parseAndValidateAiClassification(
+    JSON.stringify({
+      category: 'plumbing',
+      priority: 'HIGH',
+      urgency: 'high',
+      summary: 'ನೀರಿನ ಪೈಪ್ ಸೋರಿಕೆಯಾಗುತ್ತಿದೆ.',
+    }),
+    DEFAULT_ADAPTION_MODEL,
+    'kn'
+  );
+  assert.match(localizedFallback.recommendedActions[0], /[\u0C80-\u0CFF]/);
+  assert.match(localizedFallback.escalationReason ?? '', /[\u0C80-\u0CFF]/);
+  assert.match(localizedFallback.explanation, /[\u0C80-\u0CFF]/);
+});
+
+test('AI-19: Mixed-script dominance and declared-language preservation are 100% consistent across frontend, Edge Function, and local proxy', () => {
+  const scenarios: Array<{
+    label: string;
+    title: string;
+    description: string;
+    declaredLanguage: SupportedLanguageCode;
+    expected: SupportedLanguageCode;
+  }> = [
+    // 1. English with an isolated Kannada word -> must remain English
+    {
+      label: 'English with isolated Kannada word',
+      title: 'Water pipe leaking',
+      description: 'Water pipe leaking near ಕಾವೇರಿ block on the second floor.',
+      declaredLanguage: 'en',
+      expected: 'en',
+    },
+    // 2. English with an isolated Hindi word -> must remain English
+    {
+      label: 'English with isolated Hindi word',
+      title: 'Electrical fault',
+      description: 'Electrical short circuit near गंगा gate on the third floor.',
+      declaredLanguage: 'en',
+      expected: 'en',
+    },
+    // 3. Mixed English technical terms + Kannada complaint -> Kannada
+    {
+      label: 'Mixed English tech words and Kannada description',
+      title: 'Floor 2 Wi-Fi router',
+      description: 'Floor 2 Wi-Fi router ನಲ್ಲಿ internet ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ.',
+      declaredLanguage: 'en',
+      expected: 'kn',
+    },
+    {
+      label: 'English title with native Kannada description',
+      title: 'Lift issue',
+      description: 'ಎರಡನೇ ಮಹಡಿಯ ಕಾರಿಡಾರ್‌ನಲ್ಲಿ ಲಿಫ್ಟ್ ಬಾಗಿಲು ಮುಚ್ಚುತ್ತಿಲ್ಲ.',
+      declaredLanguage: 'en',
+      expected: 'kn',
+    },
+    // 4. Native-script detection across all 5 supported languages
+    {
+      label: 'Native English complaint',
+      title: 'Corridor leak',
+      description: 'Water pipe leaking on the second floor corridor.',
+      declaredLanguage: 'en',
+      expected: 'en',
+    },
+    {
+      label: 'Native Kannada complaint (overriding default en)',
+      title: 'ನೀರು ಸೋರಿಕೆ',
+      description: 'ಎರಡನೇ ಮಹಡಿಯ ಕಾರಿಡಾರ್‌ನಲ್ಲಿ ನೀರು ಸೋರಿಕೆಯಾಗುತ್ತಿದೆ.',
+      declaredLanguage: 'en',
+      expected: 'kn',
+    },
+    {
+      label: 'Native Hindi complaint (overriding default en)',
+      title: 'पानी लीक',
+      description: 'दूसरी मंजिल के गलियारे में पानी लीक हो रहा है।',
+      declaredLanguage: 'en',
+      expected: 'hi',
+    },
+    {
+      label: 'Native Tamil complaint (overriding default en)',
+      title: 'தண்ணீர் கசிவு',
+      description: 'இரண்டாவது மாடி நடைபாதையில் தண்ணீர் கசிகிறது.',
+      declaredLanguage: 'en',
+      expected: 'ta',
+    },
+    {
+      label: 'Native Telugu complaint (overriding default en)',
+      title: 'నీరు లీక్',
+      description: 'రెండో అంతస్తు కారిడార్‌లో నీరు లీక్ అవుతోంది.',
+      declaredLanguage: 'en',
+      expected: 'te',
+    },
+    // 5. Latin-only text with explicitly declared Kannada -> preserves Kannada
+    {
+      label: 'Romanized Kannada with explicit kn declared',
+      title: 'Water leak',
+      description: 'nanna room alli neeru leak aguttide',
+      declaredLanguage: 'kn',
+      expected: 'kn',
+    },
+    // 6. Latin-only text with explicitly declared Hindi -> preserves Hindi
+    {
+      label: 'Romanized Hindi with explicit hi declared',
+      title: 'Paani leak',
+      description: 'paani bathroom mein leak ho raha hai',
+      declaredLanguage: 'hi',
+      expected: 'hi',
+    },
+    // 7. English default with no explicit non-English language -> stays English (no fake romanized auto-detection)
+    {
+      label: 'Latin-only text with default en (no explicit non-English selection)',
+      title: 'Leak issue',
+      description: 'nanna room alli neeru leak aguttide',
+      declaredLanguage: 'en',
+      expected: 'en',
+    },
+  ];
+
+  for (const s of scenarios) {
+    const frontend = detectComplaintLanguage(`${s.title} ${s.description}`, s.declaredLanguage);
+    const edge = detectEdgeComplaintLanguage(s.title, s.description, s.declaredLanguage);
+    const proxy = detectComplaintLanguageFromText(s.title, s.description, s.declaredLanguage);
+
+    assert.equal(frontend.detectedLanguage, s.expected, `Frontend mismatch on: ${s.label}`);
+    assert.equal(edge, s.expected, `Edge Function mismatch on: ${s.label}`);
+    assert.equal(proxy, s.expected, `Local proxy mismatch on: ${s.label}`);
+    assert.equal(frontend.detectedLanguage, edge, `Frontend vs Edge drift on: ${s.label}`);
+    assert.equal(edge, proxy, `Edge vs Proxy drift on: ${s.label}`);
+  }
+
+  // Omitted declaredLanguage defaults cleanly to 'en' on backend layers
+  assert.equal(
+    detectEdgeComplaintLanguage('Pipe leak', 'Water pipe leaking near ಕಾವೇರಿ block on the second floor.'),
+    'en'
+  );
+  assert.equal(
+    detectComplaintLanguageFromText('Pipe leak', 'Water pipe leaking near ಕಾವೇರಿ block on the second floor.'),
+    'en'
+  );
+
+  // Prompt verification: English with isolated Kannada stays English; explicit kn on Latin preserves Kannada
+  const enIsolatedPrompt = buildEdgeComplaintPrompt({
+    title: 'Pipe leak',
+    description: 'Water pipe leaking near ಕಾವೇರಿ block on the second floor.',
+    buildingType: 'apartment',
+    language: 'en',
+  });
+  assert.equal(enIsolatedPrompt.detectedLanguage, 'en');
+  assert.match(enIsolatedPrompt.prompt, /Detected Complaint Language: English \(en\)/);
+
+  const knTranslitPrompt = buildEdgeComplaintPrompt({
+    title: 'Water leak',
+    description: 'nanna room alli neeru leak aguttide',
+    buildingType: 'apartment',
+    language: 'kn',
+  });
+  assert.equal(knTranslitPrompt.detectedLanguage, 'kn');
+  assert.match(knTranslitPrompt.prompt, /Detected Complaint Language: Kannada \(kn\)/);
+
+  // Honest fallback notice on Latin-script declared non-English text
+  const knFrontend = detectComplaintLanguage('nanna room alli neeru leak aguttide', 'kn');
+  assert.match(knFrontend.fallbackNotice, /No automatic romanized-language detector/i);
 });

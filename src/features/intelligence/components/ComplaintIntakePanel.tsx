@@ -21,6 +21,7 @@ import {
   analyzeComplaintWithHostedAi,
   type ComplaintAiAnalysisResult,
 } from '@/services/bms/complaintService';
+import { detectComplaintLanguage } from '@/features/intelligence/engine/multilingual';
 
 interface BrowserSpeechRecognition {
   lang: string;
@@ -139,12 +140,16 @@ export function ComplaintIntakePanel({
       });
 
       setAnalyzing(true);
+      const detectedLanguage = detectComplaintLanguage(
+        complaintText,
+        context.language
+      ).detectedLanguage;
       const hosted = await analyzeComplaintWithHostedAi({
         title: complaintText.trim().slice(0, 80),
         description: complaintText.trim(),
         area: area.trim() || undefined,
         buildingType: context.buildingType,
-        language: context.language,
+        language: detectedLanguage,
         organizationId: context.organizationId,
         buildingId: context.buildingId,
         buildingName: context.buildingName,
@@ -318,10 +323,17 @@ export function ComplaintIntakePanel({
                   Urgency: {preview.urgency.toUpperCase()}
                 </Badge>
                 {hostedMeta ? (
-                  <Badge tone={hostedMeta.escalationRequired ? 'amber' : 'neutral'}>
-                    Priority: {hostedMeta.priority}
-                    {hostedMeta.escalationRequired ? ' · Escalation Required' : ''}
-                  </Badge>
+                  <>
+                    <Badge tone={hostedMeta.priority === 'CRITICAL' || hostedMeta.priority === 'HIGH' ? 'amber' : 'sky'}>
+                      Priority: {hostedMeta.priority}
+                    </Badge>
+                    {hostedMeta.escalationRequired ? (
+                      <>
+                        <span className="sr-only"> · </span>
+                        <Badge tone="amber">Escalation Required</Badge>
+                      </>
+                    ) : null}
+                  </>
                 ) : null}
                 <Badge tone="emerald">
                   Confidence: {Math.round(preview.confidence * 100)}%

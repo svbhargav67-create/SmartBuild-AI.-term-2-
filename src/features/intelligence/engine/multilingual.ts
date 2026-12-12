@@ -15,11 +15,16 @@ const SCRIPT_RANGES: Array<{
   script: 'kannada' | 'devanagari' | 'tamil' | 'telugu';
   regex: RegExp;
 }> = [
-  { lang: 'kn', script: 'kannada', regex: /[\u0C80-\u0CFF]/g },
-  { lang: 'hi', script: 'devanagari', regex: /[\u0900-\u097F]/g },
-  { lang: 'ta', script: 'tamil', regex: /[\u0B80-\u0BFF]/g },
-  { lang: 'te', script: 'telugu', regex: /[\u0C00-\u0C7F]/g },
+  // Letter & vowel-sign ranges (excluding script-specific digits and danda punctuation)
+  { lang: 'kn', script: 'kannada', regex: /[\u0C82-\u0CE5\u0CF1-\u0CF3]/g },
+  { lang: 'hi', script: 'devanagari', regex: /[\u0900-\u0963\u0970-\u097F]/g },
+  { lang: 'ta', script: 'tamil', regex: /[\u0B82-\u0BE5]/g },
+  { lang: 'te', script: 'telugu', regex: /[\u0C00-\u0C65]/g },
 ];
+
+const INDIC_DOMINANCE_MIN_SHARE = 0.3;
+const INDIC_MIXED_MIN_LETTERS = 4;
+const INDIC_PURE_MIN_LETTERS = 2;
 
 /**
  * Deterministic multilingual keyword hints (native scripts + common transliterations)
@@ -129,17 +134,27 @@ export function detectComplaintLanguage(
 
   const latinMatches = rawText.match(/[A-Za-z]/g);
   const latinCount = latinMatches ? latinMatches.length : 0;
+  const totalIndicCount = counts.reduce((sum, entry) => sum + entry.count, 0);
+  const totalLetters = latinCount + totalIndicCount;
 
   counts.sort((a, b) => b.count - a.count);
 
-  if (counts.length > 0 && counts[0].count >= Math.max(2, Math.floor(latinCount * 0.25))) {
-    const top = counts[0];
-    const isMixed = counts.length > 1 || latinCount > top.count;
+  const top = counts[0];
+  const indicShare = top && totalLetters > 0 ? top.count / totalLetters : 0;
+  const isIndicDominant = Boolean(
+    top &&
+      top.count >= INDIC_PURE_MIN_LETTERS &&
+      (latinCount === 0 ||
+        (top.count >= INDIC_MIXED_MIN_LETTERS && indicShare >= INDIC_DOMINANCE_MIN_SHARE))
+  );
+
+  if (top && isIndicDominant) {
+    const isMixed = counts.length > 1 || latinCount > 0;
     return {
       detectedLanguage: top.lang,
       declaredLanguage,
-      scriptMatched: isMixed ? 'mixed' : top.script,
-      confidence: isMixed ? 0.72 : 0.92,
+      scriptMatched: isMixed && latinCount > top.count ? 'mixed' : top.script,
+      confidence: isMixed ? 0.78 : 0.92,
       originalTextPreserved,
       translationAvailable: false,
       fallbackNotice:
@@ -147,15 +162,23 @@ export function detectComplaintLanguage(
     };
   }
 
+  // No dominant Indic script: preserve an explicitly declared non-English language
+  // (e.g., Latin-script transliteration), otherwise default to English.
+  const preservedDeclared =
+    declaredLanguage && declaredLanguage !== 'en' ? declaredLanguage : 'en';
+  const hasMinorIndicScript = totalIndicCount > 0;
+
   return {
-    detectedLanguage: latinCount > 0 ? 'en' : declaredLanguage,
+    detectedLanguage: preservedDeclared,
     declaredLanguage,
-    scriptMatched: 'latin',
-    confidence: latinCount > 0 ? 0.85 : 0.5,
+    scriptMatched: hasMinorIndicScript && latinCount > 0 ? 'mixed' : 'latin',
+    confidence: preservedDeclared !== 'en' ? 0.65 : latinCount > 0 ? 0.85 : 0.5,
     originalTextPreserved,
     translationAvailable: false,
     fallbackNotice:
-      'No external translation provider is configured. Original text is preserved verbatim and evaluated locally.',
+      preservedDeclared !== 'en'
+        ? 'No automatic romanized-language detector or external translation provider is configured. Preserving the explicitly selected language and original complaint text verbatim.'
+        : 'No external translation provider is configured. Original text is preserved verbatim and evaluated locally.',
   };
 }
 
